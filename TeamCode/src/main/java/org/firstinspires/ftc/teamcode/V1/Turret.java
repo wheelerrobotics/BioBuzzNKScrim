@@ -47,11 +47,23 @@ public class Turret {
                 maxAngleDegrees
         );
 
-        double servoPos = ((deg+90) * servoRatio);
+        double servoPos = ((deg+180) * servoRatio);
         t.addData("turnTo() servoPos", servoPos);
 
         s1.setPosition(servoPos);
         s2.setPosition(servoPos);
+    }
+
+    public void manualUpdate(double degrees) {
+        degrees = Range.clip(
+                degrees,
+                minAngleDegrees,
+                maxAngleDegrees
+        );
+        double pos = (degrees+180)*servoRatio;
+
+        s1.setPosition(pos);
+        s2.setPosition(pos);
     }
 
 }

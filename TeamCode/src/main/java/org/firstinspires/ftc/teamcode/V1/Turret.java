@@ -13,7 +13,7 @@ public class Turret {
     private final Follower f;
     private final Telemetry t;
     private static final double servoRatio = 1/1.8/360;
-    private static final double minAngleDegrees = -90;
+    private static final double minAngleDegrees = -180;
     private static final double maxAngleDegrees = 90;
     public Turret(HardwareMap hardwareMap, Follower f, Telemetry t) {
         s1 = hardwareMap.get(Servo.class,"s1");
@@ -24,7 +24,7 @@ public class Turret {
         this.t = t;
     }
 
-    public double getTurretAngle_rs() {
+    private double getTurretAngle_rs() {
         double y = PoseLib.targetPose().y() - f.pose().y() ;
         double x = PoseLib.targetPose().x() - f.pose().x();
         double targetAngle_fs = Math.atan2(y,x);

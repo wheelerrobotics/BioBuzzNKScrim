@@ -7,7 +7,7 @@ import org.firstinspires.ftc.teamcode.V1.Robot;
 
 @TeleOp
 public class Tele extends OpMode {
-    private Robot r;
+    public Robot r;
 
     @Override
     public void init() {

@@ -17,7 +17,7 @@ public class ManualTurret extends OpMode {
     Turret turret;
     @Override
     public void init() {
-        turret = new Turret(opMode.hardwareMap, follower, opMode.telemetry);
+        turret = new Turret(hardwareMap, follower, opMode.telemetry);
     }
 
     @Override

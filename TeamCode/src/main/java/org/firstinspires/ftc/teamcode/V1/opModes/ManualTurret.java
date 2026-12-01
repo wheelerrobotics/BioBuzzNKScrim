@@ -1,7 +1,5 @@
 package org.firstinspires.ftc.teamcode.V1.opModes;
 
-import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.opMode;
-
 import com.bylazar.configurables.annotations.Configurable;
 import com.pedropathing.follower.Follower;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
@@ -17,7 +15,7 @@ public class ManualTurret extends OpMode {
     Turret turret;
     @Override
     public void init() {
-        turret = new Turret(hardwareMap, follower, opMode.telemetry);
+        turret = new Turret(hardwareMap, follower, telemetry);
     }
 
     @Override

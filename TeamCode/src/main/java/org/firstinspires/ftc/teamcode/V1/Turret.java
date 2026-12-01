@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.V1;
 
+import com.bylazar.configurables.annotations.Configurable;
 import com.pedropathing.follower.Follower;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
@@ -7,12 +8,13 @@ import com.qualcomm.robotcore.util.Range;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 
+@Configurable
 public class Turret {
     private final Servo s1;
     private final Servo s2;
     private final Follower f;
     private final Telemetry t;
-    private static final double servoRatio = 1/1.8/360;
+    public static double servoRatio = 1.8/1/360;
     private static final double minAngleDegrees = -180;
     private static final double maxAngleDegrees = 90;
     public Turret(HardwareMap hardwareMap, Follower f, Telemetry t) {
@@ -36,22 +38,17 @@ public class Turret {
                 Math.cos(targetAngle_rs)
         );
         t.addData("TargetAngle_rs", targetAngle_rs);
-        return targetAngle_rs; 
+        return targetAngle_rs;
     }
 
     public void update() {
-        double deg = getTurretAngle_rs();
+        double deg = Math.toDegrees(getTurretAngle_rs());
         deg = Range.clip(
                 deg,
                 minAngleDegrees,
                 maxAngleDegrees
         );
-
-        double servoPos = ((deg+180) * servoRatio);
-        t.addData("turnTo() servoPos", servoPos);
-
-        s1.setPosition(servoPos);
-        s2.setPosition(servoPos);
+        manualUpdate(deg);
     }
 
     public void manualUpdate(double degrees) {

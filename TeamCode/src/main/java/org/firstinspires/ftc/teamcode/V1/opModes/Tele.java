@@ -33,13 +33,10 @@ public class Tele extends OpMode {
 
         r.shooter.update(); //update the shooter PID controller
 
-        if (gamepad2.x) {
-            r.transfer.shoot(); //shoot
-        }
-
         //intake and shoot logic
         if (gamepad2.xWasPressed()) {
             r.shooter.out();//shoot
+            r.transfer.run();
         } else if (gamepad2.aWasPressed()) { //else if creates priority stack
             r.shooter.in(); //intake
             r.transfer.run();

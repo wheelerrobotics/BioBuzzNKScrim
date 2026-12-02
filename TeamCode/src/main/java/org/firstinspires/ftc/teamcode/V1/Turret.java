@@ -14,7 +14,12 @@ public class Turret {
     private final Servo s2;
     private final Follower f;
     private final Telemetry t;
-    public static double servoRatio = 1.8/1/360;
+    public static double servoRatio = 1/1.8/360;
+
+    //36:75 top
+    //servo 90:24
+    //ratio 1:1.8
+
     private static final double minAngleDegrees = -180;
     private static final double maxAngleDegrees = 90;
     public Turret(HardwareMap hardwareMap, Follower f, Telemetry t) {
@@ -43,11 +48,6 @@ public class Turret {
 
     public void update() {
         double deg = Math.toDegrees(getTurretAngle_rs());
-        deg = Range.clip(
-                deg,
-                minAngleDegrees,
-                maxAngleDegrees
-        );
         manualUpdate(deg);
     }
 

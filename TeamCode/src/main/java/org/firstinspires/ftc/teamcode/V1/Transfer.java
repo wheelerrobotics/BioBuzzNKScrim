@@ -62,7 +62,9 @@ public class Transfer {
         transferR.setPower(0);
         transferServo.setPower(0);
         intake.setPower(0);
-        pid.off();
+        if (pid != null) {
+            pid.off();
+        }
     }
 
     public void back() { //go brr but backwards

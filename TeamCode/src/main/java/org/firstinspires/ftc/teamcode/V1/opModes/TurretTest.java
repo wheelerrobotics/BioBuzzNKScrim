@@ -2,13 +2,21 @@ package org.firstinspires.ftc.teamcode.V1.opModes;
 
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
+import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
+import org.firstinspires.ftc.teamcode.V1.Robot;
 import org.firstinspires.ftc.teamcode.V1.Turret;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @TeleOp
-public class TurretTest extends Tele {
+public class TurretTest extends OpMode {
+    public Robot r;
+
+    @Override
+    public void init() {
+        r = new Robot(this); //init robot
+    }
 
     @Override
     public void loop() {

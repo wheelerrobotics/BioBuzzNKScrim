@@ -55,7 +55,7 @@ public class PID {
     }
 
     public void off() {
-        forHardware(dcMotorSimple -> dcMotorSimple.setPower(lastPower));
+        forHardware(dcMotorSimple -> dcMotorSimple.setPower(0));
     }
     
     public void update(double target, double current) {
@@ -78,15 +78,15 @@ public class PID {
 
         if (power == lastPower) return;
 
-        double lastPower = power;
+        lastPower = power;
         forHardware(dcMotorSimple -> dcMotorSimple.setPower(lastPower));
     }
 
     public void update(double target, ToDoubleFunction<DcMotorEx> producer) throws IllegalArgumentException {
         double current = 0;
-        for (int i = 0; i < hardware.length;) {
+        for (int i = 0; i < hardware.length; i++) {
             try {
-                current = producer.applyAsDouble((DcMotorEx) hardware[i]);
+                current += producer.applyAsDouble((DcMotorEx) hardware[i]);
             } catch (ClassCastException e) {
                 throw new IllegalArgumentException(
                         "Hardware device was not of type DcMotorEx use update(target, current) instead"

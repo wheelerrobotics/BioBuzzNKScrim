@@ -19,7 +19,7 @@ public class BlueTele extends Tele {
         super.loop();
         if (gamepad1.right_trigger > 0.3) {
             if (gamepad1.dpad_up) { //relocalize to red flower
-                r.follower.setPose(new Pose(6.944347281325183, 57.44));
+                r.follower.setPose(new Pose(6.944347281325183, 57.44, 0));
             } else if (gamepad1.dpad_down) { //relocalize to blue flower
                 r.follower.setPose(new Pose(134.5, 84));
             }

@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.V1.opModes;
 
+import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -63,6 +64,10 @@ public class Tele extends OpMode {
             r.transfer.flowerOut();
         } else if (gamepad2.left_bumper) {
             r.transfer.flowerIn();
+        }
+
+        if (gamepad1.a) {
+            r.follower.setPose(new Pose(72,72,0));
         }
 
     }

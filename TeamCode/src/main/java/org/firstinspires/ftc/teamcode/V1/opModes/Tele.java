@@ -31,7 +31,7 @@ public class Tele extends OpMode {
         telemetry.addData("pose", r.follower.pose().toString());
         r.shooter.telemetry(telemetry);
 
-        r.shooter.update(); //update the shooter PID controller
+        r.shooter.updateLut(); //update the shooter PID controller
 
         r.turret.update(); //update turret
 

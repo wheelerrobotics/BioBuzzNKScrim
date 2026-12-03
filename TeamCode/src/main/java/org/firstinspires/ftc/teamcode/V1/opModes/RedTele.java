@@ -3,8 +3,17 @@ package org.firstinspires.ftc.teamcode.V1.opModes;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
+import org.firstinspires.ftc.teamcode.V1.PoseLib;
+
 @TeleOp
 public class RedTele extends Tele {
+
+    @Override
+    public void init() {
+        PoseLib.Alliance.set(PoseLib.Alliance.Color.RED);
+        super.init();
+    }
+
     @Override
     public void loop() {
         super.loop();

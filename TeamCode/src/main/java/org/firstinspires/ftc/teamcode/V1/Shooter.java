@@ -35,7 +35,7 @@ public class Shooter {
     public static double kI = 0.0000;
     public static double kD = 0;
     public static double autoTPS = 1470;
-    public static Double[] speeds = {1200.0, 1200.0, 1500.0, 1700.0, 1800.0, 1800.0};
+    public static Double[] speeds = {1990.0, 1200.0, 1500.0, 1700.0, 1800.0, 1800.0};
     public static Double[] hoods = {0.5, 0.51, 0.52, 0.53, 0.54, 0.55};
     public static Double[] distances = {0.0, 15.0, 25.0, 35.0, 40.0, Double.MAX_VALUE};
     private InterpLUT shooterLut; private InterpLUT hoodLut;

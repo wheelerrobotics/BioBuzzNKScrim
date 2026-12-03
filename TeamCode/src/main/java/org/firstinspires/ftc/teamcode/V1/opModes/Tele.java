@@ -19,7 +19,6 @@ public class Tele extends OpMode {
 
     @Override
     public void start() {
-        r.shooter.far();
         r.shooter.in();
     }
 
@@ -55,12 +54,6 @@ public class Tele extends OpMode {
         } else if (!gamepad2.x && !gamepad2.a && !gamepad2.y && !gamepad2.b){
             r.shooter.in(); //default; I don't care about loop times
             r.transfer.off();
-        }
-
-        if (gamepad2.dpadUpWasPressed()) { //set shooter and hood to close or far
-            r.shooter.close();
-        } else if(gamepad2.dpadDownWasPressed()) {
-            r.shooter.far();
         }
 
         //flower

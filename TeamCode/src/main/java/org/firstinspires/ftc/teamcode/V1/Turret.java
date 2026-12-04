@@ -57,7 +57,6 @@ public class Turret {
                 minAngleDegrees,
                 maxAngleDegrees
         );
-        degrees = 0;
         double pos = (degrees+180)*servoRatio;
 
         s1.setPosition(pos);

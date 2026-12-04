@@ -1,13 +1,10 @@
 package org.firstinspires.ftc.teamcode.V1.opModes;
 
-import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.V1.Robot;
-import org.firstinspires.ftc.teamcode.V1.Turret;
-import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @TeleOp
 public class TurretTest extends OpMode {
@@ -27,7 +24,7 @@ public class TurretTest extends OpMode {
         telemetry.addData("pose", r.follower.pose().toString());
 
         if (gamepad1.a) {
-            r.follower.setPose(new Pose(72,72, 0));
+            r.follower.setPose(new Pose(70.75,70.75, 0));
         }
 
     }

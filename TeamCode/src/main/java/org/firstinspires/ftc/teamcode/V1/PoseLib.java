@@ -68,7 +68,7 @@ public class PoseLib {
         return target.of(58, 60, 90);
     }
 
-    public static void update(Follower f) {
+    public static void update(Follower f) { //fixme loop times
         if (f.pose().y() > 72) {
             setActiveCell(Cell.EMPTY);
         } else setActiveCell(Cell.NECTAR);

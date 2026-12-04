@@ -4,6 +4,7 @@ import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
+import org.firstinspires.ftc.teamcode.V1.PoseLib;
 import org.firstinspires.ftc.teamcode.V1.Robot;
 
 @TeleOp
@@ -25,6 +26,9 @@ public class Tele extends OpMode {
 
     @Override
     public void loop() {
+        PoseLib.update(r.follower);
+
+        r.turret.update(); //update turret
 
         //tele drive
         r.follower.manual(-gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x);
@@ -33,8 +37,6 @@ public class Tele extends OpMode {
         r.shooter.telemetry(telemetry);
 
         r.shooter.update(); //update the shooter PID controller
-
-        r.turret.update(); //update turret
 
         //intake and shoot logic
         if (gamepad2.xWasPressed()) {
@@ -67,7 +69,7 @@ public class Tele extends OpMode {
         }
 
         if (gamepad1.a) {
-            r.follower.setPose(new Pose(72,72,0));
+            r.follower.setPose(new Pose(70.75,70.75,0));
         }
 
     }

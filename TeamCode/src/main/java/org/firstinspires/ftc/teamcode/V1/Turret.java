@@ -37,7 +37,7 @@ public class Turret {
         double targetAngle_fs = Math.atan2(y,x);
         t.addData("TargetAngle_fs", targetAngle_fs);
         t.addData("heading", f.pose().heading());
-        double targetAngle_rs = targetAngle_fs - f.pose().heading();
+        double targetAngle_rs = targetAngle_fs - f.pose().heading() - Math.PI;
         targetAngle_rs = Math.atan2(
                 Math.sin(targetAngle_rs),
                 Math.cos(targetAngle_rs)

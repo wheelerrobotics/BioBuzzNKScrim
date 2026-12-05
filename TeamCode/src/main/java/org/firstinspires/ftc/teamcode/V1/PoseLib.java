@@ -11,6 +11,7 @@ public class PoseLib {
     private PoseLib() {}
     private static PoseFactory field = PoseFactory.degrees();
     private static Alliance.Color cFactoryAlliance = Alliance.Color.RED;
+    private static Pose lastPose = new Pose(70.75,70.75,0);
 
     public static void setField(Alliance.Color nAlliance) {
         if (cFactoryAlliance != nAlliance) {
@@ -46,7 +47,9 @@ public class PoseLib {
         emptyCell = field.of(nectarCell.x(), nectarCell.invert().y(), 270);
     }
 
-
+    public static Pose getLastPose() {
+        return lastPose;
+    }
 
     public enum Cell {
         NECTAR,
@@ -72,6 +75,7 @@ public class PoseLib {
         if (f.pose().y() > 72) {
             setActiveCell(Cell.EMPTY);
         } else setActiveCell(Cell.NECTAR);
+        lastPose = f.pose();
         initPoses();
     }
 

@@ -2,12 +2,10 @@ package org.firstinspires.ftc.teamcode.V1.opModes;
 
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
-import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.V1.PoseLib;
 import org.firstinspires.ftc.teamcode.V1.Robot;
 
-@TeleOp
 public class Tele extends OpMode {
     public Robot r;
 
@@ -16,6 +14,7 @@ public class Tele extends OpMode {
         r = new Robot(this); //init robot
         r.shooter.in();
         r.transfer.flowerIn();
+        r.follower.setPose(PoseLib.getLastPose());
     }
 
     @Override

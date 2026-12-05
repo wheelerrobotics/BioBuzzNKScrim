@@ -17,7 +17,7 @@ public class TurretTest extends OpMode {
 
     @Override
     public void loop() {
-        r.turret.update();
+        r.turret.update(gamepad2);
 
         r.follower.manual(-gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x);
         r.follower.update();

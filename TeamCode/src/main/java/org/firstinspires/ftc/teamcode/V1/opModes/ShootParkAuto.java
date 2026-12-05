@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode.V1.opModes;
 
-import static org.firstinspires.ftc.teamcode.V1.opModes.ShootLeaveAuto.shootTime;
 
 import com.bylazar.configurables.annotations.Configurable;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
@@ -14,15 +13,16 @@ import org.firstinspires.ftc.teamcode.V1.Robot;
 public class ShootParkAuto extends OpMode {
 
     private Robot r;
-    private ElapsedTime shootTimer;
+    private ElapsedTime shootTimeMSr;
     private ElapsedTime actionTimer;
     public static int parkMoveTime = 2500;
     public static int parkWaitTime = 16000;
+    public static double shootTimeMS = 3000;
 
     @Override
     public void init() {
         r = new Robot(this);
-        shootTimer = new ElapsedTime();
+        shootTimeMSr = new ElapsedTime();
         actionTimer = new ElapsedTime();
         r.shooter.in();
         r.transfer.flowerIn();
@@ -42,8 +42,8 @@ public class ShootParkAuto extends OpMode {
         }
 
         r.shooter.update();
-        shootTimer.reset();
-        while (shootTimer.milliseconds() < shootTime) {
+        shootTimeMSr.reset();
+        while (shootTimeMSr.milliseconds() < shootTimeMS) {
             r.shooter.update();
             r.shooter.out();
             r.transfer.run();

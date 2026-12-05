@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.V1;
 
 import com.bylazar.configurables.annotations.Configurable;
 import com.pedropathing.follower.Follower;
+import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.Range;
@@ -22,6 +23,9 @@ public class Turret {
 
     private static final double minAngleDegrees = -180;
     private static final double maxAngleDegrees = 90;
+    private double mPos;
+    public static double sensitivity = 3;
+
     public Turret(HardwareMap hardwareMap, Follower f, Telemetry t) {
         s1 = hardwareMap.get(Servo.class,"s1");
         s2 = hardwareMap.get(Servo.class,"s2");
@@ -29,6 +33,7 @@ public class Turret {
         s2.setDirection(Servo.Direction.REVERSE);
         this.f = f;
         this.t = t;
+        mPos = 0;
     }
 
     private double getTurretAngle_rs() {
@@ -46,8 +51,13 @@ public class Turret {
         return targetAngle_rs;
     }
 
-    public void update() {
+    public void update(Gamepad gamepad) {
         double deg = Math.toDegrees(getTurretAngle_rs());
+        if (gamepad.right_trigger > 0.3) {
+            mPos += -gamepad.left_stick_x * sensitivity;
+            manualUpdate(mPos);
+            return;
+        }
         manualUpdate(deg);
     }
 

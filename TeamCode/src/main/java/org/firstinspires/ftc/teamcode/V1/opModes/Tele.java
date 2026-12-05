@@ -28,10 +28,21 @@ public class Tele extends OpMode {
     public void loop() {
         PoseLib.update(r.follower);
 
-        r.turret.update(); //update turret
+        r.turret.update(gamepad2); //update turret
 
         //tele drive
-        r.follower.manual(-gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x);
+
+        if (gamepad1.left_trigger < 0.3) {
+            r.follower.manual(-gamepad1.left_stick_y,
+                    -gamepad1.left_stick_x,
+                    -gamepad1.right_stick_x *0.8);
+        } else {
+            r.follower.manual(-gamepad1.left_stick_y * 0.4,
+                    -gamepad1.left_stick_x * 0.4,
+                    -gamepad1.right_stick_x * 0.3);
+        }
+
+
         r.follower.update();
         telemetry.addData("pose", r.follower.pose().toString());
         r.shooter.telemetry(telemetry);
@@ -68,9 +79,10 @@ public class Tele extends OpMode {
             r.transfer.flowerIn();
         }
 
-        if (gamepad1.a) {
+        if (gamepad1.right_trigger > 0.3 && gamepad1.a) {
             r.follower.setPose(new Pose(70.75,70.75,0));
         }
+
 
     }
 

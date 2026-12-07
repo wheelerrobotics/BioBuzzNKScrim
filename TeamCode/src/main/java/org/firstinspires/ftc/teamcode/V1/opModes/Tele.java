@@ -8,6 +8,8 @@ import org.firstinspires.ftc.teamcode.V1.Robot;
 
 public class Tele extends OpMode {
     public Robot r;
+    private boolean shooterOn = true;  //flywheel spinning
+    private boolean shooterFar = true; //remembered range, used when the flywheel is turned back on
 
     @Override
     public void init() {
@@ -27,6 +29,9 @@ public class Tele extends OpMode {
     public void loop() {
         PoseLib.update(r.follower);
 
+        if (gamepad2.backWasPressed()) { //switch turret between odometry and camera aiming
+            r.turret.toggleMode();
+        }
         r.turret.update(gamepad2); //update turret
 
         //tele drive
@@ -65,11 +70,18 @@ public class Tele extends OpMode {
             r.transfer.off();
         }
 
-        if (gamepad2.dpadUpWasPressed()) { //set shooter and hood to close or far
-            r.shooter.close();
-        } else if(gamepad2.dpadDownWasPressed()) {
-            r.shooter.far();
+        if (gamepad2.dpadRightWasPressed()) { //toggle flywheel on/off
+            shooterOn = !shooterOn;
+            setShooter();
         }
+        if (gamepad2.dpadUpWasPressed()) { //set shooter and hood to close or far
+            shooterFar = false;
+            setShooter();
+        } else if(gamepad2.dpadDownWasPressed()) {
+            shooterFar = true;
+            setShooter();
+        }
+        telemetry.addData("shooter", (shooterOn ? "ON " : "OFF ") + (shooterFar ? "far" : "close"));
 
         //flower
         if (gamepad2.right_bumper) {
@@ -83,6 +95,18 @@ public class Tele extends OpMode {
         }
 
 
+    }
+
+    //applies shooterOn/shooterFar; the hood still moves to the selected range while the flywheel is off
+    private void setShooter() {
+        if (shooterFar) {
+            r.shooter.far();
+        } else {
+            r.shooter.close();
+        }
+        if (!shooterOn) {
+            r.shooter.off();
+        }
     }
 
     @Override

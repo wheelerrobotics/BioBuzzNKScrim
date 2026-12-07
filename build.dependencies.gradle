@@ -23,4 +23,5 @@ dependencies {
     implementation "com.bylazar:panels:1.0.9" // core dashboard (required)
 //    implementation "com.bylazar:field:1.0.10" //not needed rn
     implementation "com.bylazar:configurables:1.0.7"
+    implementation "com.bylazar:camerastream:1.0.1" // live turret camera view in Panels
 }

@@ -10,15 +10,13 @@ import java.util.Objects;
 public class PoseLib {
     private PoseLib() {}
     private static PoseFactory field = PoseFactory.degrees();
-    private static Alliance.Color cFactoryAlliance = Alliance.Color.RED;
     private static Pose lastPose = new Pose(70.75,70.75,0);
 
-    public static void setField(Alliance.Color nAlliance) {
-        if (cFactoryAlliance != nAlliance) {
+    private static void setField(Alliance.Color nAlliance) {
+        if (Alliance.get() != nAlliance) {
             field = field.mirrorX(72);
             field = field.mirrorY(72);
             target = target.mirrorX(72);
-            cFactoryAlliance = nAlliance;
             initPoses();
         }
     }

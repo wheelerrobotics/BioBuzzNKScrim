@@ -85,7 +85,7 @@ class BallisticsHelper {
             sqrt = Math.sqrt(sqrt);
         } else {
             t.addData("getHoodAngle()", "brokie");
-//            readyToShoot = false;
+            readyToShoot = false;
             return Math.toRadians(0); //most likely to make the shot
         }
 
@@ -176,14 +176,16 @@ class BallisticsHelper {
         double tps = getMotorTPS();
         v0 = getV0(tps, t);
         double distance = updateTargetX(f, r, t);
-//        if (distance == 0) readyToShoot = false;
+        if (distance == 0) readyToShoot = false;
 
         double hoodAngle = getHoodAngle(tps, distance, t);
 
         double flightTime = getFlightTime(distance, hoodAngle, t);
         double turretAngle_rs = SOTM.getTurretAngle_rs(f, flightTime, t);
 
-        return new BallisticResult(hoodAngle, turretAngle_rs, distance, readyToShoot);
+        double inches = distance / 0.0254;
+
+        return new BallisticResult(hoodAngle, turretAngle_rs, distance, inches, readyToShoot);
     }
 
 

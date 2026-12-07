@@ -10,6 +10,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
+import org.firstinspires.ftc.teamcode.V1.ballistics.Ballistics;
 import org.firstinspires.ftc.teamcode.V1.pid.PID;
 
 @Configurable
@@ -30,6 +31,8 @@ public class Shooter {
     public static double kI = 0.0000;
     public static double kD = 0;
     public static double autoTPS = 1470;
+    public static double hoodRelationK = 0;
+    public static double hoodRelationP = 0;
 
     //Variables
     public static double shooterTargetTPS; // current speed for P controller
@@ -43,6 +46,8 @@ public class Shooter {
 
         in();
         close();
+
+        ShooterLUT.init();
         pid = pid().kP(kP).addFilters(clip()).setHardware(shooter).build();
     }
 
@@ -87,6 +92,13 @@ public class Shooter {
     }
 
     public void update() {
+        double hoodPos = Ballistics.getResult().getHoodAngle();
+        hoodPos = Math.toDegrees(hoodPos);
+        hoodPos *= hoodRelationP;
+        hoodPos += hoodRelationK;
+        hood.setPosition(hoodPos);
+
+        setSpeed(ShooterLUT.getSpeed());
         pid.update(shooterTargetTPS, DcMotorEx::getVelocity);
     }
 

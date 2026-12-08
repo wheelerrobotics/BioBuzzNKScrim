@@ -19,7 +19,6 @@ public class Tele extends OpMode {
 
     @Override
     public void start() {
-        r.shooter.far();
         r.shooter.in();
     }
 
@@ -46,7 +45,7 @@ public class Tele extends OpMode {
         telemetry.addData("pose", r.follower.pose().toString());
         r.shooter.telemetry(telemetry);
 
-        r.shooter.update(); //update the shooter PID controller
+        r.shooter.updateLut(); //update the shooter PID controller
 
         //intake and shoot logic
         if (gamepad2.xWasPressed()) {
@@ -65,11 +64,11 @@ public class Tele extends OpMode {
             r.transfer.off();
         }
 
-        if (gamepad2.dpadUpWasPressed()) { //set shooter and hood to close or far
-            r.shooter.close();
-        } else if(gamepad2.dpadDownWasPressed()) {
-            r.shooter.far();
-        }
+//        if (gamepad2.dpadUpWasPressed()) { //set shooter and hood to close or far
+//            r.shooter.close();
+//        } else if(gamepad2.dpadDownWasPressed()) {
+//            r.shooter.far();
+//        }
 
         //flower
         if (gamepad2.right_bumper) {

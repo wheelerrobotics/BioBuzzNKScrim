@@ -13,7 +13,7 @@ public class Transfer {
     private final DcMotorEx intake;
     private final Servo flower;
     public static double flowerIn = 0.63;
-    public static double power = 0.86;
+    public static double power = 0.73;
     public static double flowerOut = 0.08;
     public Transfer(HardwareMap hardwareMap) {
         //init hardware

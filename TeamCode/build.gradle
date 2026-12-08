@@ -24,7 +24,17 @@ android {
     }
 }
 
+repositories {
+    maven {
+        url "https://repo.dairy.foundation/releases"
+    }
+}
+
 dependencies {
     implementation project(':FtcRobotController')
     implementation 'com.bylazar:telemetry:1.0.6'
+    implementation("org.solverslib:core:0.3.6") {
+        // Use the FTC SDK supplied by build.dependencies.gradle instead of SolversLib's pinned SDK.
+        exclude group: "org.firstinspires.ftc"
+    }
 }

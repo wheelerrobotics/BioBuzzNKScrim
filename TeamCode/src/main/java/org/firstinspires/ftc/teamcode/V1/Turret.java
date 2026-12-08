@@ -2,19 +2,26 @@ package org.firstinspires.ftc.teamcode.V1;
 
 import com.bylazar.configurables.annotations.Configurable;
 import com.pedropathing.follower.Follower;
+import com.qualcomm.robotcore.hardware.AnalogInput;
+import com.qualcomm.robotcore.hardware.CRServo;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
-import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.Range;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.teamcode.V1.pid.PID;
+
+import java.util.function.DoubleUnaryOperator;
 
 @Configurable
 public class Turret {
-    private final Servo s1;
-    private final Servo s2;
+    private final CRServo s1;
+    private final CRServo s2;
+    private final AnalogInput analogInput;
     private final Follower f;
     private final Telemetry t;
+    private final PID pid;
     public static double servoRatio = 1/1.8/360;
 
     //36:75 top
@@ -25,15 +32,22 @@ public class Turret {
     private static final double maxAngleDegrees = 90;
     private double mPos;
     public static double sensitivity = 3;
+    public static double kP;
 
     public Turret(HardwareMap hardwareMap, Follower f, Telemetry t) {
-        s1 = hardwareMap.get(Servo.class,"s1");
-        s2 = hardwareMap.get(Servo.class,"s2");
-        s1.setDirection(Servo.Direction.REVERSE);
-        s2.setDirection(Servo.Direction.REVERSE);
+        s1 = hardwareMap.get(CRServo.class,"s1");
+        s2 = hardwareMap.get(CRServo.class,"s2");
+        analogInput = hardwareMap.get(AnalogInput.class, "enc");
+        s1.setDirection(DcMotorSimple.Direction.REVERSE);
+        s2.setDirection(DcMotorSimple.Direction.REVERSE);
         this.f = f;
         this.t = t;
         mPos = 0;
+        pid = PID.pid().kP(kP).setHardware(s1, s2).addFilters(PID.Filters.clip()).build();
+    }
+
+    private DoubleUnaryOperator invert() { //might be needed?
+        return v -> -v;
     }
 
     private double getTurretAngle_rs() {
@@ -73,8 +87,9 @@ public class Turret {
         double pos = (degrees+180)*servoRatio;
         t.addData("turret servo pos", pos);
 
-        s1.setPosition(pos);
-        s2.setPosition(pos);
+        double cDeg = (analogInput.getVoltage()/servoRatio) - 180;
+
+        pid.update(pos, cDeg);
     }
 
 }

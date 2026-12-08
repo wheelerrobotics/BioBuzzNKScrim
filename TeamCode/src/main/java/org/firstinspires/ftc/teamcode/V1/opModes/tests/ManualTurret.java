@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.V1.opModes;
+package org.firstinspires.ftc.teamcode.V1.opModes.tests;
 
 import com.bylazar.configurables.annotations.Configurable;
 import com.pedropathing.follower.Follower;

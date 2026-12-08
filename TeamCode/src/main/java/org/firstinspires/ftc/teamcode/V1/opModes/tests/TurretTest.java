@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.V1.opModes;
+package org.firstinspires.ftc.teamcode.V1.opModes.tests;
 
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;

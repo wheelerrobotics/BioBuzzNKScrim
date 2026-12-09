@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.V1;
 
 import com.bylazar.configurables.annotations.Configurable;
 import com.pedropathing.follower.Follower;
+import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.hardware.AnalogInput;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
@@ -19,6 +20,7 @@ public class Turret {
     private final CRServo s1;
     private final CRServo s2;
     private final AnalogInput analogInput;
+    private final Limelight3A ll;
     private final Follower f;
     private final Telemetry t;
     private final PID pid;
@@ -32,18 +34,21 @@ public class Turret {
     private static final double maxAngleDegrees = 90;
     private double mPos;
     public static double sensitivity = 3;
-    public static double kP;
+    public static double kP1;
+    public static double kP2;
 
-    public Turret(HardwareMap hardwareMap, Follower f, Telemetry t) {
+
+    public Turret(HardwareMap hardwareMap, Follower f, Telemetry t, Limelight3A ll) {
         s1 = hardwareMap.get(CRServo.class,"s1");
         s2 = hardwareMap.get(CRServo.class,"s2");
         analogInput = hardwareMap.get(AnalogInput.class, "enc");
+        this.ll = ll;
         s1.setDirection(DcMotorSimple.Direction.REVERSE);
         s2.setDirection(DcMotorSimple.Direction.REVERSE);
         this.f = f;
         this.t = t;
         mPos = 0;
-        pid = PID.pid().kP(kP).setHardware(s1, s2).addFilters(PID.Filters.clip()).build();
+        pid = PID.pid().kP(kP1).setHardware(s1, s2).addFilters(PID.Filters.clip()).build();
     }
 
     private DoubleUnaryOperator invert() { //might be needed?
@@ -76,6 +81,7 @@ public class Turret {
     }
 
     public void manualUpdate(double degrees) {
+        pid.setkP(kP1);
         degrees = Range.clip(
                 degrees,
                 minAngleDegrees,
@@ -87,9 +93,15 @@ public class Turret {
         double pos = (degrees+180)*servoRatio;
         t.addData("turret servo pos", pos);
 
-        double cDeg = (analogInput.getVoltage()/servoRatio) - 180;
+        double cVal = analogInput.getVoltage();
 
-        pid.update(pos, cDeg);
+        pid.update(pos, cVal);
+    }
+
+    public void llUpdate() {
+        pid.setkP(kP2);
+        double x = TargetHelper.getIdealResult(ll.getLatestResult()).getTargetXDegrees();
+        pid.update(0, x);
     }
 
 }

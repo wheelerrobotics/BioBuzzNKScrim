@@ -45,8 +45,13 @@ public class Turret {
     private boolean wasManual = false;
     private final ElapsedTime loopTimer = new ElapsedTime();
     public static double sensitivity = 150; //manual turret speed in deg/sec at full stick
-    public static double kP1;
+    public static double kP1 = 0.01; //power per degree of error, start small and tune up in Panels
+    public static double kI1 = 0;
+    public static double kD1 = 0;
+    //Limelight tracking gains
     public static double kP2;
+    public static double kI2 = 0;
+    public static double kD2 = 0;
 
 
     public Turret(HardwareMap hardwareMap, Follower f, Telemetry t, Limelight3A ll) {
@@ -59,7 +64,7 @@ public class Turret {
         this.f = f;
         this.t = t;
         mPos = 0;
-        pid = PID.pid().kP(kP1).setHardware(s1, s2).addFilters(PID.Filters.clipBidirectional()).build();
+        pid = PID.pid().kP(kP1).kI(kI1).kD(kD1).setHardware(s1, s2).addFilters(PID.Filters.clipBidirectional()).build();
 
         //zero: assume the turret is at startAngleDegrees right now
         lastEncDeg = readEncoderDegrees();
@@ -72,10 +77,6 @@ public class Turret {
         return analogInput.getVoltage() / analogInput.getMaxVoltage() * 360;
     }
 
-    /**
-     * Reads the encoder and returns the turret angle in degrees.
-     * Must be called exactly once every loop so encoder wraps are never missed.
-     */
     private double readTurretDegrees() {
         double encDeg = readEncoderDegrees();
 
@@ -139,6 +140,8 @@ public class Turret {
     public void manualUpdate(double degrees) {
         currentDeg = readTurretDegrees();
         pid.setkP(kP1);
+        pid.setkI(kI1);
+        pid.setkD(kD1);
         degrees = Range.clip(
                 degrees,
                 minAngleDegrees,
@@ -153,6 +156,8 @@ public class Turret {
     public void llUpdate() {
         currentDeg = readTurretDegrees(); //keep wrap tracking alive
         pid.setkP(kP2);
+        pid.setkI(kI2);
+        pid.setkD(kD2);
         double x = TargetHelper.getIdealResult(ll.getLatestResult()).getTargetXDegrees();
         pid.update(0, x);
     }

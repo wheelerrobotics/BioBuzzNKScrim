@@ -83,10 +83,20 @@ public class Turret {
         manualUpdate(deg);
     }
 
+    public static boolean checkPosChange(double old, double n) {
+        if (old > 2.75) {
+            return n < 0.66;
+        } else if (old < 0.66) {
+            return n > 2.75;
+        }
+        return false;
+    }
+
     public double getEncoder() {
         double v = analogInput.getVoltage();
         double change = lastV - v;
-        if (Math.abs(change) > 0.5) {
+
+        if (checkPosChange(lastV, v)) {
             loops += (int) Math.signum(change);
             t.addData("threshold", "yes");
         }

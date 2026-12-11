@@ -87,8 +87,8 @@ public class Turret {
                 minAngleDegrees,
                 maxAngleDegrees
         );
+
         t.addData("turret target degrees", degrees);
-        t.addData("turret target deg from servo 0", (degrees+180));
 
         double pos = (degrees+180)*servoRatio;
         t.addData("turret servo pos", pos);

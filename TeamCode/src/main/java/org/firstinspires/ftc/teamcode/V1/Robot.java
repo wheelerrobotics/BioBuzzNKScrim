@@ -15,7 +15,7 @@ public class Robot {
 
     public Robot(OpMode opMode) { //ts basic
         follower = Constants.create(opMode.hardwareMap);
-        ll = opMode.hardwareMap.get(Limelight3A.class, "ll");
+        ll = opMode.hardwareMap.get(Limelight3A.class, "limelight");
         ll.start();
         transfer = new Transfer(opMode.hardwareMap);
         shooter = new Shooter(opMode.hardwareMap, follower);

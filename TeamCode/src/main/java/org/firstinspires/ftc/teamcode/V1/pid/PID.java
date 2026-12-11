@@ -135,6 +135,15 @@ public class PID {
         }
 
         /**
+         * Clips the power in between -1 and 1, for hardware that runs in both directions
+         * (CR servos, position-controlled motors)
+         * @return A filter which can be applied
+         */
+        public static DoubleUnaryOperator clipBidirectional() {
+            return v -> Range.clip(v, -1, 1);
+        }
+
+        /**
          * If the power is below min, the power will be set to 0
          * @param min the min value before truncation
          * @return A filter which can be applied

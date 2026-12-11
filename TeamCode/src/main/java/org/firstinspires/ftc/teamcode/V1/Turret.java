@@ -24,7 +24,7 @@ public class Turret {
     private final Follower f;
     private final Telemetry t;
     private final PID pid;
-    public static double servoRatio = 1/1.8/360;
+    public static double servoRatio = (double) 75 /23/360;
 
     //36:75 top
     //servo 90:24
@@ -36,6 +36,8 @@ public class Turret {
     public static double sensitivity = 3;
     public static double kP1;
     public static double kP2;
+    private double lastV = 0;
+    private int loops = 0;
 
 
     public Turret(HardwareMap hardwareMap, Follower f, Telemetry t, Limelight3A ll) {
@@ -80,6 +82,16 @@ public class Turret {
         manualUpdate(deg);
     }
 
+    public double getEncoder() {
+        double v = analogInput.getVoltage();
+        double change = lastV - v;
+        if (Math.abs(change) > 0.5) {
+            loops += (int) Math.signum(change);
+        }
+        lastV = v;
+        return loops * 3.3 + v;
+    }
+
     public void manualUpdate(double degrees) {
         pid.setkP(kP1);
         degrees = Range.clip(
@@ -93,7 +105,7 @@ public class Turret {
         double pos = (degrees+180)*servoRatio;
         t.addData("turret servo pos", pos);
 
-        double cVal = analogInput.getVoltage();
+        double cVal = getEncoder()/3.3;
 
         pid.update(pos, cVal);
     }

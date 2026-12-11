@@ -36,7 +36,7 @@ public class Turret {
     public static double sensitivity = 3;
     public static double kP1;
     public static double kP2;
-    private double lastV = 0;
+    private double lastV;
     private int loops = 0;
 
 
@@ -51,6 +51,7 @@ public class Turret {
         this.t = t;
         mPos = 0;
         pid = PID.pid().kP(kP1).setHardware(s1, s2).addFilters(PID.Filters.clip()).build();
+        lastV = analogInput.getVoltage();
     }
 
     private DoubleUnaryOperator invert() { //might be needed?
@@ -87,8 +88,15 @@ public class Turret {
         double change = lastV - v;
         if (Math.abs(change) > 0.5) {
             loops += (int) Math.signum(change);
+            t.addData("threshold", "yes");
         }
+
         lastV = v;
+
+        t.addData("loops", loops);
+        t.addData("v", v);
+        t.addData("threshold", "no");
+
         return loops * 3.3 + v;
     }
 
@@ -103,9 +111,10 @@ public class Turret {
         t.addData("turret target degrees", degrees);
 
         double pos = (degrees+180)*servoRatio;
-        t.addData("turret servo pos", pos);
+        t.addData("pos", pos);
 
         double cVal = getEncoder()/3.3;
+        t.addData("cVal", cVal);
 
         pid.update(pos, cVal);
     }

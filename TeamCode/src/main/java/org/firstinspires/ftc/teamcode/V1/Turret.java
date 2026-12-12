@@ -19,7 +19,8 @@ import java.util.function.DoubleUnaryOperator;
 public class Turret {
     private final CRServo s1;
     private final CRServo s2;
-    private final AnalogInput analogInput;
+    private final AnalogInput encoder;
+    private final AnalogInput axon;
     private final Limelight3A ll;
     private final Follower f;
     private final Telemetry t;
@@ -38,12 +39,14 @@ public class Turret {
     public static double kP2;
     private double lastV;
     private int loops = 0;
+    private double lastTime = 0;
 
 
     public Turret(HardwareMap hardwareMap, Follower f, Telemetry t, Limelight3A ll) {
         s1 = hardwareMap.get(CRServo.class,"s1");
         s2 = hardwareMap.get(CRServo.class,"s2");
-        analogInput = hardwareMap.get(AnalogInput.class, "enc");
+        encoder = hardwareMap.get(AnalogInput.class, "enc");
+        axon = hardwareMap.get(AnalogInput.class, "axon");
         this.ll = ll;
         s1.setDirection(DcMotorSimple.Direction.REVERSE);
         s2.setDirection(DcMotorSimple.Direction.REVERSE);
@@ -51,7 +54,7 @@ public class Turret {
         this.t = t;
         mPos = 0;
         pid = PID.pid().kP(kP1).setHardware(s1, s2).addFilters(PID.Filters.clip()).build();
-        lastV = analogInput.getVoltage();
+        lastV = encoder.getVoltage();
     }
 
     private DoubleUnaryOperator invert() { //might be needed?
@@ -93,12 +96,14 @@ public class Turret {
     }
 
     public double getEncoder() {
-        double v = analogInput.getVoltage();
+        double v = encoder.getVoltage();
         double change = lastV - v;
 
-        if (checkPosChange(lastV, v)) {
+        if (System.currentTimeMillis() - lastTime > 40) {
+            if (Math.abs(change)>0.5){
             loops += (int) Math.signum(change);
             t.addData("threshold", "yes");
+            }
         }
 
         lastV = v;

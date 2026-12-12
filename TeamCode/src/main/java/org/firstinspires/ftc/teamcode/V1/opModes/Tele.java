@@ -25,8 +25,12 @@ public class Tele extends OpMode {
     @Override
     public void loop() {
         PoseLib.update(r.follower);
-
         r.turret.update(gamepad2); //update turret
+        r.follower.update();
+        telemetry.addData("pose", r.follower.pose().toString());
+        r.shooter.telemetry(telemetry);
+        r.srs.update();
+        r.shooter.updateLut(); //update the shooter PID controller
 
         //tele drive
 
@@ -39,13 +43,6 @@ public class Tele extends OpMode {
                     -gamepad1.left_stick_x * 0.4,
                     -gamepad1.right_stick_x * 0.3);
         }
-
-
-        r.follower.update();
-        telemetry.addData("pose", r.follower.pose().toString());
-        r.shooter.telemetry(telemetry);
-
-        r.shooter.updateLut(); //update the shooter PID controller
 
         //intake and shoot logic
         if (gamepad2.xWasPressed()) {
@@ -80,7 +77,6 @@ public class Tele extends OpMode {
         if (gamepad1.right_trigger > 0.3 && gamepad1.a) {
             r.follower.setPose(new Pose(70.75,70.75,0));
         }
-
 
     }
 

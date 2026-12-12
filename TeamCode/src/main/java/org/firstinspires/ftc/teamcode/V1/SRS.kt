@@ -10,11 +10,10 @@ object SRS {
     private lateinit var srs: SRSHub
     private var initialized: Boolean = false
     private var numBalls: Int = 0
-
-        var port0: Int = 0 //make configurable for wiring changes
-        var port1: Int = 1
-        var port2: Int = 2
-        var port3: Int = 3
+    var port0: Int = 1 //make configurable for wiring changes
+    var port1: Int = 2
+    var port2: Int = 3
+    var port3: Int = 4
 
     @JvmStatic
     fun init(hardwareMap: HardwareMap) {
@@ -26,6 +25,7 @@ object SRS {
         srs = hardwareMap.get<SRSHub>(SRSHub::class.java, "srs")
         srs.init(config)
         while (!srs.ready()); //ignore warning
+        initialized = true
     }
 
     private fun checkInit() {
@@ -37,7 +37,7 @@ object SRS {
     fun update() {
         checkInit()
         var counter: Int = 0
-        for (i in 0 until 4) {
+        for (i in 1 until 5) {
             if (srs.readAnalogDigitalDevice(i) == 1.0) counter++
         }
         numBalls = counter

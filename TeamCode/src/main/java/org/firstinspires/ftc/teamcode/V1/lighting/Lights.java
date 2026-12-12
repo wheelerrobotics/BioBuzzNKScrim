@@ -34,6 +34,7 @@ public class Lights {
     private final Follower f;
     private static InnerModes innerMode = InnerModes.COUNT;
     private static ArrayList<Consumer<Colorable>> alerts;
+    private static Consumer<Colorable> currentAlert;
     private static float alertTime = 0;
     public static final float alertDuration = 1;
 
@@ -68,26 +69,20 @@ public class Lights {
         getCellLight().red();
     }
 
-    private void setAlert() {
-        try {
-            alerts.get(0).accept(l1); //change back to get Alert light for 3 light setup
-            alertTime = System.nanoTime();
-        } catch (NullPointerException e) {
-            getAlertLight().off();
-        }
-
-    }
-
     private void updateAlertLight() {
-        if (alerts.isEmpty()) return;
-        if (System.nanoTime() - alertTime > alertDuration || alertTime == 0) {
-            if (alerts.size() == 1) {
-                setAlert();
-                alerts.remove(0);
-                return;
+        if (currentAlert != null) {
+            if (System.nanoTime() - alertTime < alertDuration) return;
+            currentAlert = null;
+            l1.off();
+        }
+        if (!alerts.isEmpty()) {
+            currentAlert = alerts.remove(0);
+            try {
+                currentAlert.accept(l1); //change back to get Alert light for 3 light setup
+                alertTime = System.nanoTime();
+            } catch (NullPointerException e) {
+                getAlertLight().off();
             }
-            alerts.remove(0);
-            setAlert();
         }
     }
 
@@ -98,6 +93,7 @@ public class Lights {
                 switch (nBalls) {
                     case 0:
                         l2.off();
+                        break;
                     case 1:
                         l2.white();
                         break;
@@ -138,9 +134,7 @@ public class Lights {
             case OFF_UNTIL_FULL:
                 if (nBalls == 4) {
                     l2.green();
-                } else if (nBalls > 4 || nBalls < 0) {
-                    queueAlert(Colorable::orange);
-                }
+                } else l2.off();
                 break;
             case ON_UNTIL_FULL:
                 if (nBalls < 4) {

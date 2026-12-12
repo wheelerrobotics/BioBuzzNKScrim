@@ -35,11 +35,15 @@ public class Turret {
     private static final double maxAngleDegrees = 90;
     private double mPos;
     public static double sensitivity = 3;
-    public static double kP1;
-    public static double kP2;
-    private double lastV;
+    public static double kP1 = 0.1;
+    public static double kP2 = 0.1;
+    public static double l0Max = 0.8;
+    public static double l1Min = 1;
+    public static double l1Max = 2.3;
+    public static double l2Min = 2.5;
+
     private int loops = 0;
-    private double lastTime = 0;
+
 
 
     public Turret(HardwareMap hardwareMap, Follower f, Telemetry t, Limelight3A ll) {
@@ -86,33 +90,28 @@ public class Turret {
         manualUpdate(deg);
     }
 
-    public static boolean checkPosChange(double old, double n) {
-        if (old > 2.75) {
-            return n < 0.66;
-        } else if (old < 0.66) {
-            return n > 2.75;
-        }
-        return false;
-    }
-
     public double getEncoder() {
-        double v = encoder.getVoltage();
-        double change = lastV - v;
+        double encoderVoltage = encoder.getVoltage();
+        double axonVoltage = axon.getVoltage();
 
-        if (System.currentTimeMillis() - lastTime > 40) {
-            if (Math.abs(change)>0.5){
-            loops += (int) Math.signum(change);
-            t.addData("threshold", "yes");
-            }
+        if (axonVoltage < l0Max) {
+            loops = 0;
+        } else if (axonVoltage > l0Max && axonVoltage < l1Min) {
+            loops = encoderVoltage > 1.65 ? 1 : 0;
+        } else if (axonVoltage > l1Min && axonVoltage < l1Max) {
+            loops = 1;
+        } else if (axonVoltage > l1Max && axonVoltage < l2Min) {
+            loops = encoderVoltage > 1.65 ? 2 : 1;
+        } else if (axonVoltage > l2Min) {
+            loops = 2;
         }
 
-        lastV = v;
 
         t.addData("loops", loops);
-        t.addData("v", v);
+        t.addData("v", encoderVoltage);
         t.addData("threshold", "no");
 
-        return loops * 3.3 + v;
+        return loops * 3.3 + encoderVoltage;
     }
 
     public void manualUpdate(double degrees) {

@@ -12,7 +12,6 @@ public class Robot {
     public final Transfer transfer;
     public final Turret turret;
     public final Limelight3A ll;
-    public final SRS srs;
 
     public Robot(OpMode opMode) { //ts basic
         follower = Constants.create(opMode.hardwareMap);
@@ -21,7 +20,7 @@ public class Robot {
         transfer = new Transfer(opMode.hardwareMap);
         shooter = new Shooter(opMode.hardwareMap, follower);
         turret = new Turret(opMode.hardwareMap, follower, opMode.telemetry, ll);
-        srs = new SRS(opMode.hardwareMap);
+        SRS.init(opMode.hardwareMap);
     }
 
 }

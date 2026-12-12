@@ -2,22 +2,22 @@ package org.firstinspires.ftc.teamcode.V1
 
 import com.bylazar.configurables.annotations.Configurable
 import com.qualcomm.robotcore.hardware.HardwareMap
+import org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.hardwareMap
 import org.firstinspires.ftc.teamcode.SRSHub
 
-
-class SRS(hardwareMap: HardwareMap) {
-    private val srs: SRSHub
+@Configurable
+object SRS {
+    private lateinit var srs: SRSHub
+    private var initialized: Boolean = false
     private var numBalls: Int = 0
 
-    @Configurable
-    companion object {
         var port0: Int = 0 //make configurable for wiring changes
         var port1: Int = 1
         var port2: Int = 2
         var port3: Int = 3
-    }
 
-    init {
+    @JvmStatic
+    fun init(hardwareMap: HardwareMap) {
         val config = SRSHub.Config()
         config.setAnalogDigitalDevice(port0, SRSHub.AnalogDigitalDevice.DIGITAL)
         config.setAnalogDigitalDevice(port1, SRSHub.AnalogDigitalDevice.DIGITAL)
@@ -28,7 +28,14 @@ class SRS(hardwareMap: HardwareMap) {
         while (!srs.ready()); //ignore warning
     }
 
+    private fun checkInit() {
+        if (initialized) return
+        else throw NullPointerException("SRS HUB USED BEFORE INIT")
+    }
+
+    @JvmStatic
     fun update() {
+        checkInit()
         var counter: Int = 0
         for (i in 0 until 4) {
             if (srs.readAnalogDigitalDevice(i) == 1.0) counter++
@@ -37,15 +44,21 @@ class SRS(hardwareMap: HardwareMap) {
         return
     }
 
+    @JvmStatic
     fun getNumBalls(): Int {
+        checkInit()
         return numBalls
     }
 
+    @JvmStatic
     fun full(): Boolean {
+        checkInit()
         return numBalls == 4;
     }
 
+    @JvmStatic
     fun hasAny(): Boolean {
+        checkInit()
         return numBalls > 0
     }
 

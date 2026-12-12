@@ -11,9 +11,9 @@ object SRS {
     private var initialized: Boolean = false
     private var numBalls: Int = 0
     var port0: Int = 1 //make configurable for wiring changes
-    var port1: Int = 2
-    var port2: Int = 3
-    var port3: Int = 4
+    var port1: Int = 3
+    var port2: Int = 5
+    var port3: Int = 7
 
     @JvmStatic
     fun init(hardwareMap: HardwareMap) {
@@ -37,7 +37,7 @@ object SRS {
     fun update() {
         checkInit()
         var counter: Int = 0
-        for (i in 1 until 5) {
+        for (i in intArrayOf(port0, port1, port2, port3)) {
             if (srs.readAnalogDigitalDevice(i) == 1.0) counter++
         }
         numBalls = counter

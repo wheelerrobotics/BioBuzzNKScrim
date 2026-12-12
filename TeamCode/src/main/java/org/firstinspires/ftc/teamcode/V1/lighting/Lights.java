@@ -159,7 +159,7 @@ public class Lights {
         alerts.add(alert);
     }
 
-    public void loop() {
+    public void update() {
         setCellLight();
         updateAlertLight();
         updateInnerLight();

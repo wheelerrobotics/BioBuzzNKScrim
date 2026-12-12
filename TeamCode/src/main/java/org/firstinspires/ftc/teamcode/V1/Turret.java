@@ -35,9 +35,6 @@ public class Turret {
     public static double l1Max = 2.3;
     public static double l2Min = 2.5;
 
-    private int loops = 0;
-
-
 
     public Turret(HardwareMap hardwareMap, Follower f, Telemetry t, Limelight3A ll) {
         s1 = hardwareMap.get(CRServo.class,"s1");
@@ -71,7 +68,9 @@ public class Turret {
     public void update(Gamepad gamepad) {
         if (gamepad.right_trigger > 0.3) {//manual override
             mPos += -gamepad.left_stick_x * sensitivity;
-            manualUpdate(0, getEncoder());
+            mPos += -gamepad.left_stick_x * sensitivity;
+            mPos = Range.clip(mPos, minAngleDegrees, maxAngleDegrees);
+            manualUpdate(mPos, getEncoder());
             return;
         }
 
@@ -88,15 +87,16 @@ public class Turret {
         double encoderVoltage = encoder.getVoltage();
         double axonVoltage = axon.getVoltage();
 
-        if (axonVoltage < l0Max) {
+        int loops;
+        if (axonVoltage <= l0Max) {
             loops = 0;
-        } else if (axonVoltage > l0Max && axonVoltage < l1Min) {
-            loops = encoderVoltage > 1.65 ? 1 : 0;
-        } else if (axonVoltage > l1Min && axonVoltage < l1Max) {
+        } else if (axonVoltage <= l1Min) {
+            loops = encoderVoltage > 1.65 ? 0 : 1;
+        } else if (axonVoltage <= l1Max) {
             loops = 1;
-        } else if (axonVoltage > l1Max && axonVoltage < l2Min) {
-            loops = encoderVoltage > 1.65 ? 2 : 1;
-        } else if (axonVoltage > l2Min) {
+        } else if (axonVoltage <= l2Min) {
+            loops = encoderVoltage > 1.65 ? 1 : 2;
+        } else {
             loops = 2;
         }
 
@@ -130,6 +130,14 @@ public class Turret {
     public void llUpdate() {
         pid.setkP(kP2);
         double x = TargetHelper.getIdealResult(ll.getLatestResult()).getTargetXDegrees();
+        double currentDegrees = (getEncoder() / 3.3) / servoRatio - 180;
+        if (currentDegrees - x > maxAngleDegrees) {
+            manualUpdate(maxAngleDegrees, getEncoder());
+            return;
+        } else if (currentDegrees - x < minAngleDegrees) {
+            manualUpdate(minAngleDegrees, getEncoder());
+            return;
+        }
         pid.update(0, x);
     }
 

@@ -70,7 +70,7 @@ public class Lights {
 
     private void setAlert() {
         try {
-            alerts.get(0).accept(getAlertLight());
+            alerts.get(0).accept(l1); //change back to get Alert light for 3 light setup
             alertTime = System.nanoTime();
         } catch (NullPointerException e) {
             getAlertLight().off();
@@ -160,7 +160,7 @@ public class Lights {
     }
 
     public void update() {
-        setCellLight();
+//        setCellLight();
         updateAlertLight();
         updateInnerLight();
     }

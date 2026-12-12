@@ -5,6 +5,8 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import org.firstinspires.ftc.teamcode.V1.PoseLib;
 import org.firstinspires.ftc.teamcode.V1.Robot;
+import org.firstinspires.ftc.teamcode.V1.lighting.Colorable;
+import org.firstinspires.ftc.teamcode.V1.lighting.Lights;
 
 public class Tele extends OpMode {
     public Robot r;
@@ -74,8 +76,9 @@ public class Tele extends OpMode {
             r.transfer.flowerIn();
         }
 
-        if (gamepad1.right_trigger > 0.3 && gamepad1.a) {
+        if (gamepad1.right_trigger > 0.3 && gamepad1.aWasPressed()) {
             r.follower.setPose(new Pose(70.75,70.75,0));
+            Lights.queueAlert(Colorable::yellow);
         }
 
     }

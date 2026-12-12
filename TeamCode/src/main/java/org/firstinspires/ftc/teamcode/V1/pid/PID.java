@@ -171,5 +171,13 @@ public class PID {
         public static DoubleUnaryOperator lowPassChange(double min, double lastPower) {
             return v -> Math.abs(lastPower - v) < min ? lastPower : v;
         }
+
+        public static DoubleUnaryOperator signFlip() {
+            return v -> -v;
+        }
+
+        public static DoubleUnaryOperator invert() {
+            return v -> 1 - v;
+        }
     }
 }

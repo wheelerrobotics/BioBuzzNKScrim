@@ -13,8 +13,6 @@ import com.qualcomm.robotcore.util.Range;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.V1.pid.PID;
 
-import java.util.function.DoubleUnaryOperator;
-
 @Configurable
 public class Turret {
     private final CRServo s1;
@@ -26,11 +24,6 @@ public class Turret {
     private final Telemetry t;
     private final PID pid;
     public static double servoRatio = (double) 75 /23/360;
-
-    //36:75 top
-    //servo 90:24
-    //ratio 1:1.8
-
     private static final double minAngleDegrees = -180;
     private static final double maxAngleDegrees = 90;
     private double mPos;
@@ -58,10 +51,6 @@ public class Turret {
         this.t = t;
         mPos = 0;
         pid = PID.pid().kP(kP1).setHardware(s1, s2).addFilters(PID.Filters.clip()).build();
-    }
-
-    private DoubleUnaryOperator invert() { //might be needed?
-        return v -> -v;
     }
 
     private double getTurretAngle_rs() {

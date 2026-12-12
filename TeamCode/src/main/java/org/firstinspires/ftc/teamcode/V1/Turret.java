@@ -58,7 +58,6 @@ public class Turret {
         this.t = t;
         mPos = 0;
         pid = PID.pid().kP(kP1).setHardware(s1, s2).addFilters(PID.Filters.clip()).build();
-        lastV = encoder.getVoltage();
     }
 
     private DoubleUnaryOperator invert() { //might be needed?
@@ -81,13 +80,19 @@ public class Turret {
     }
 
     public void update(Gamepad gamepad) {
-        double deg = Math.toDegrees(getTurretAngle_rs());
-        if (gamepad.right_trigger > 0.3) {
+        if (gamepad.right_trigger > 0.3) {//manual override
             mPos += -gamepad.left_stick_x * sensitivity;
-            manualUpdate(mPos);
+            manualUpdate(0, getEncoder());
             return;
         }
-        manualUpdate(deg);
+
+        if (TargetHelper.getIdealResult(ll.getLatestResult()) != null) {
+            llUpdate();
+            return;
+        }
+
+        double deg = Math.toDegrees(getTurretAngle_rs()); //get target
+        manualUpdate(deg, getEncoder());
     }
 
     public double getEncoder() {
@@ -114,20 +119,20 @@ public class Turret {
         return loops * 3.3 + encoderVoltage;
     }
 
-    public void manualUpdate(double degrees) {
+    public void manualUpdate(double targetDegrees, double cVal) {
         pid.setkP(kP1);
-        degrees = Range.clip(
-                degrees,
+        targetDegrees = Range.clip(
+                targetDegrees,
                 minAngleDegrees,
                 maxAngleDegrees
         );
 
-        t.addData("turret target degrees", degrees);
+        t.addData("turret target degrees", targetDegrees);
 
-        double pos = (degrees+180)*servoRatio;
+        double pos = (targetDegrees+180)*servoRatio;
         t.addData("pos", pos);
 
-        double cVal = getEncoder()/3.3;
+        cVal = cVal/3.3;
         t.addData("cVal", cVal);
 
         pid.update(pos, cVal);

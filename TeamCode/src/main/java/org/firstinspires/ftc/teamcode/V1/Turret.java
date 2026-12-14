@@ -13,8 +13,6 @@ import com.qualcomm.robotcore.util.Range;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.V1.pid.PID;
 
-import java.util.function.DoubleUnaryOperator;
-
 @Configurable
 public class Turret {
     private final CRServo s1;
@@ -26,11 +24,6 @@ public class Turret {
     private final Telemetry t;
     private final PID pid;
     public static double servoRatio = (double) 75 /23/360;
-
-    //36:75 top
-    //servo 90:24
-    //ratio 1:1.8
-
     private static final double minAngleDegrees = -180;
     private static final double maxAngleDegrees = 90;
     private double mPos;
@@ -41,9 +34,6 @@ public class Turret {
     public static double l1Min = 1;
     public static double l1Max = 2.3;
     public static double l2Min = 2.5;
-
-    private int loops = 0;
-
 
 
     public Turret(HardwareMap hardwareMap, Follower f, Telemetry t, Limelight3A ll) {
@@ -58,10 +48,6 @@ public class Turret {
         this.t = t;
         mPos = 0;
         pid = PID.pid().kP(kP1).setHardware(s1, s2).addFilters(PID.Filters.clip()).build();
-    }
-
-    private DoubleUnaryOperator invert() { //might be needed?
-        return v -> -v;
     }
 
     private double getTurretAngle_rs() {
@@ -82,7 +68,9 @@ public class Turret {
     public void update(Gamepad gamepad) {
         if (gamepad.right_trigger > 0.3) {//manual override
             mPos += -gamepad.left_stick_x * sensitivity;
-            manualUpdate(0, getEncoder());
+            mPos += -gamepad.left_stick_x * sensitivity;
+            mPos = Range.clip(mPos, minAngleDegrees, maxAngleDegrees);
+            manualUpdate(mPos, getEncoder());
             return;
         }
 
@@ -99,15 +87,16 @@ public class Turret {
         double encoderVoltage = encoder.getVoltage();
         double axonVoltage = axon.getVoltage();
 
-        if (axonVoltage < l0Max) {
+        int loops;
+        if (axonVoltage <= l0Max) {
             loops = 0;
-        } else if (axonVoltage > l0Max && axonVoltage < l1Min) {
-            loops = encoderVoltage > 1.65 ? 1 : 0;
-        } else if (axonVoltage > l1Min && axonVoltage < l1Max) {
+        } else if (axonVoltage <= l1Min) {
+            loops = encoderVoltage > 1.65 ? 0 : 1;
+        } else if (axonVoltage <= l1Max) {
             loops = 1;
-        } else if (axonVoltage > l1Max && axonVoltage < l2Min) {
-            loops = encoderVoltage > 1.65 ? 2 : 1;
-        } else if (axonVoltage > l2Min) {
+        } else if (axonVoltage <= l2Min) {
+            loops = encoderVoltage > 1.65 ? 1 : 2;
+        } else {
             loops = 2;
         }
 
@@ -141,6 +130,14 @@ public class Turret {
     public void llUpdate() {
         pid.setkP(kP2);
         double x = TargetHelper.getIdealResult(ll.getLatestResult()).getTargetXDegrees();
+        double currentDegrees = (getEncoder() / 3.3) / servoRatio - 180;
+        if (currentDegrees - x > maxAngleDegrees) {
+            manualUpdate(maxAngleDegrees, getEncoder());
+            return;
+        } else if (currentDegrees - x < minAngleDegrees) {
+            manualUpdate(minAngleDegrees, getEncoder());
+            return;
+        }
         pid.update(0, x);
     }
 

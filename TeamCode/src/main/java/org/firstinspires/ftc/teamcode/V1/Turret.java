@@ -23,17 +23,22 @@ public class Turret {
     private final Follower f;
     private final Telemetry t;
     private final PID pid;
-    public static double servoRatio = (double) 75 /23/360;
+    public static double servoRatio =  75.0/23.0/360.0;
     private static final double minAngleDegrees = -180;
     private static final double maxAngleDegrees = 90;
     private double mPos;
     public static double sensitivity = 3;
-    public static double kP1 = 0.1;
-    public static double kP2 = 0.1;
-    public static double l0Max = 0.8;
-    public static double l1Min = 1;
-    public static double l1Max = 2.3;
-    public static double l2Min = 2.5;
+    public static double kP1 = 0.4;
+    public static double kI1 = 0.005;
+    public static double kP2 = 0.2;
+    public static double kI2 = 0.0;
+
+    public static double l0Max = 0.575;
+    public static double l1Min = 0.61;
+    public static double l1Max = 1.14;
+    public static double l2Min = 1.17;
+    public static double min = 0.2;
+    public static double thing = 0.8;
 
 
     public Turret(HardwareMap hardwareMap, Follower f, Telemetry t, Limelight3A ll) {
@@ -47,8 +52,9 @@ public class Turret {
         this.f = f;
         this.t = t;
         mPos = 0;
-        pid = PID.pid().kP(kP1).setHardware(s1, s2).addFilters(PID.Filters.clip()).build();
+        pid = PID.pid().kP(kP1).setHardware(s1, s2).build();
     }
+
 
     private double getTurretAngle_rs() {
         double y = PoseLib.targetPose().y() - f.pose().y() ;
@@ -89,7 +95,7 @@ public class Turret {
 
         int loops;
         if (axonVoltage <= l0Max) {
-            loops = 0;
+            loops = encoderVoltage > 3.2 ? -1 : 0;
         } else if (axonVoltage <= l1Min) {
             loops = encoderVoltage > 1.65 ? 0 : 1;
         } else if (axonVoltage <= l1Max) {
@@ -110,6 +116,7 @@ public class Turret {
 
     public void manualUpdate(double targetDegrees, double cVal) {
         pid.setkP(kP1);
+        pid.setkI(kI1);
         targetDegrees = Range.clip(
                 targetDegrees,
                 minAngleDegrees,
@@ -129,6 +136,7 @@ public class Turret {
 
     public void llUpdate() {
         pid.setkP(kP2);
+        pid.setkI(kI2);
         double x = TargetHelper.getIdealResult(ll.getLatestResult()).getTargetXDegrees();
         double currentDegrees = (getEncoder() / 3.3) / servoRatio - 180;
         if (currentDegrees - x > maxAngleDegrees) {

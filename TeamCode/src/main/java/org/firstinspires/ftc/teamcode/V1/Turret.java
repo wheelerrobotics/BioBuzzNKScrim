@@ -33,12 +33,14 @@ public class Turret {
     public static double kP2 = 0.2;
     public static double kI2 = 0.0;
 
+    private static double l0Min = 0.06;
     public static double l0Max = 0.575;
     public static double l1Min = 0.61;
     public static double l1Max = 1.14;
     public static double l2Min = 1.17;
     public static double min = 0.2;
     public static double thing = 0.8;
+
 
 
     public Turret(HardwareMap hardwareMap, Follower f, Telemetry t, Limelight3A ll) {
@@ -82,9 +84,11 @@ public class Turret {
 
         if (TargetHelper.getIdealResult(ll.getLatestResult()) != null) {
             llUpdate();
+            t.addData("llcansee", true);
             return;
         }
 
+        t.addData("llcansee", false);
         double deg = Math.toDegrees(getTurretAngle_rs()); //get target
         manualUpdate(deg, getEncoder());
     }
@@ -94,7 +98,9 @@ public class Turret {
         double axonVoltage = axon.getVoltage();
 
         int loops;
-        if (axonVoltage <= l0Max) {
+        if (axonVoltage <= l0Min) {
+            loops = -1;
+        } else if (axonVoltage <= l0Max) {
             loops = encoderVoltage > 3.2 ? -1 : 0;
         } else if (axonVoltage <= l1Min) {
             loops = encoderVoltage > 1.65 ? 0 : 1;
@@ -115,6 +121,7 @@ public class Turret {
     }
 
     public void manualUpdate(double targetDegrees, double cVal) {
+        t.addData("statusofturret", "odo");
         pid.setkP(kP1);
         pid.setkI(kI1);
         targetDegrees = Range.clip(
@@ -135,6 +142,7 @@ public class Turret {
     }
 
     public void llUpdate() {
+        t.addData("statusofturret", "ll");
         pid.setkP(kP2);
         pid.setkI(kI2);
         double x = TargetHelper.getIdealResult(ll.getLatestResult()).getTargetXDegrees();

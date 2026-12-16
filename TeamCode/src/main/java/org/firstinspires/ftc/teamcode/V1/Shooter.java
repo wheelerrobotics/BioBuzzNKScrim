@@ -30,7 +30,7 @@ public class Shooter {
     public static double farPosTPS = 1480;
     public static double farPosHood = 0.21; //0.5
     public static double inPos = 1;
-    public static double outPos = 0.8;
+    public static double outPos = 0.75;
     public static double kP = 0.06; //strength of motor compensation
     public static double kI = 0.0000;
     public static double kD = 0;

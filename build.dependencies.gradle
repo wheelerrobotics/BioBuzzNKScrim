@@ -18,10 +18,12 @@ dependencies {
 
     implementation 'com.pedropathing:revhub:3.0.2'
     implementation 'com.pedropathing:tuning:1.0.3'
+    implementation 'com.pedropathing.ivy:pedro:1.1.1'
 
     //Below is added manually by emad, not full panels to prevent whatever happened last time
     implementation "com.bylazar:panels:1.0.9" // core dashboard (required)
-    implementation "com.bylazar:field:1.0.10" //not needed rn
+    implementation "com.bylazar:field:1.0.10"
+    implementation "com.bylazar:graph:1.0.6"
     implementation "com.bylazar:configurables:1.0.7"
     implementation "com.bylazar:opmodecontrol:1.0.5"
 }

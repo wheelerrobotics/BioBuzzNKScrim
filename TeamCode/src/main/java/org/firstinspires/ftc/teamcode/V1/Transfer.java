@@ -12,6 +12,7 @@ public class Transfer {
     private final DcMotorEx transferR;
     private final DcMotorEx intake;
     private final Servo flower;
+    private final Servo flower2;
     public static double flowerIn = 0.63;
     public static double power = 0.73;
     public static double flowerOut = 0.08;
@@ -21,6 +22,7 @@ public class Transfer {
         transferR = hardwareMap.get(DcMotorEx.class, "transferr");
         intake = hardwareMap.get(DcMotorEx.class, "intake");
         flower = hardwareMap.get(Servo.class, "flower");
+        flower2 = hardwareMap.get(Servo.class, "flower2");
 
 
         intake.setDirection(DcMotorSimple.Direction.REVERSE);

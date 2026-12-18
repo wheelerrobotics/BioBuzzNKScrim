@@ -15,9 +15,9 @@ public class PoseLib {
 
     public static void setField(Alliance.Color nAlliance) {
         if (cFactoryAlliance != nAlliance) {
-            field = field.mirrorX(72);
-            field = field.mirrorY(72);
-            target = target.mirrorX(72);
+            field = field.mirrorX(70.75);
+            field = field.mirrorY(70.75);
+            target = target.mirrorX(70.75);
             cFactoryAlliance = nAlliance;
             initPoses();
         }
@@ -59,7 +59,7 @@ public class PoseLib {
     private static PoseFactory target = PoseFactory.degrees();
     public static void setActiveCell(Cell nCell) {
         if (cFactoryCell != nCell) {
-            target = target.mirrorY(72);
+            target = target.mirrorY(70.75);
             cFactoryCell = nCell;
         }
     }
@@ -72,7 +72,7 @@ public class PoseLib {
     }
 
     public static void update(Follower f) { //fixme loop times
-        if (f.pose().y() > 72) {
+        if (f.pose().y() > 72.75) {
             setActiveCell(Cell.EMPTY);
         } else setActiveCell(Cell.NECTAR);
         lastPose = f.pose();

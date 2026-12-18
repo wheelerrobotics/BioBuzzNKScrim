@@ -5,7 +5,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.V1.PoseLib;
 
-@TeleOp(name = "RedTele")
+@TeleOp
 public class BlueTele extends Tele {
 
     @Override

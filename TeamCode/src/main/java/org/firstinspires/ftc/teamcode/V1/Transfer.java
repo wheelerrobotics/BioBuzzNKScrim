@@ -63,9 +63,11 @@ public class Transfer {
     //flower
     public void flowerOut() {
         flower.setPosition(flowerOut);
+        flower2.setPosition(flowerOut);
     }
 
     public void flowerIn() {
         flower.setPosition(flowerIn);
+        flower2.setPosition(flowerOut);
     }
 }

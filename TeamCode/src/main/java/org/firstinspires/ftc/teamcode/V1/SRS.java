@@ -6,11 +6,11 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import org.firstinspires.ftc.teamcode.SRSHub;
 
 @Configurable
-public class SRSinstance {
+public class SRS {
     private final SRSHub srs;
     private static int numBalls = 0;
     public static int[] ports = {1,3,4,7};
-    public SRSinstance(HardwareMap hardwareMap) {
+    public SRS(HardwareMap hardwareMap) {
         this.srs = hardwareMap.get(SRSHub.class, "srs");
         SRSHub.Config config = new SRSHub.Config();
         config.setAnalogDigitalDevice(ports[0], SRSHub.AnalogDigitalDevice.DIGITAL);

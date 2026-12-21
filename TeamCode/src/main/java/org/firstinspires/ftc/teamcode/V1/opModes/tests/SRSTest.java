@@ -8,14 +8,16 @@ import org.firstinspires.ftc.teamcode.V1.SRS;
 @TeleOp
 public class SRSTest extends OpMode {
 
+    private SRS srs;
+
     @Override
     public void init() {
-        SRS.init(hardwareMap);
+        srs = new SRS(hardwareMap);
     }
 
     @Override
     public void loop() {
-        SRS.update();
-        telemetry.addData("number", SRS.getNumBalls());
+        srs.update();
+        telemetry.addData("number", srs.getNumBalls());
     }
 }

@@ -5,7 +5,6 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import org.firstinspires.ftc.teamcode.V1.PoseLib;
 import org.firstinspires.ftc.teamcode.V1.Robot;
-import org.firstinspires.ftc.teamcode.V1.SRS;
 import org.firstinspires.ftc.teamcode.V1.lighting.Colorable;
 import org.firstinspires.ftc.teamcode.V1.lighting.Lights;
 
@@ -32,7 +31,7 @@ public class Tele extends OpMode {
         r.follower.update();
         telemetry.addData("pose", r.follower.pose().toString());
         r.shooter.telemetry(telemetry);
-        SRS.update();
+        r.srsinstance.update();
         r.lights.update();
         r.shooter.updateLut(); //update the shooter PID controller
 

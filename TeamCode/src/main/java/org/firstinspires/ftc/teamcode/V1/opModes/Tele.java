@@ -5,6 +5,9 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import org.firstinspires.ftc.teamcode.V1.PoseLib;
 import org.firstinspires.ftc.teamcode.V1.Robot;
+import org.firstinspires.ftc.teamcode.V1.SRS;
+import org.firstinspires.ftc.teamcode.V1.lighting.Colorable;
+import org.firstinspires.ftc.teamcode.V1.lighting.Lights;
 
 public class Tele extends OpMode {
     public Robot r;
@@ -25,8 +28,13 @@ public class Tele extends OpMode {
     @Override
     public void loop() {
         PoseLib.update(r.follower);
-
         r.turret.update(gamepad2); //update turret
+        r.follower.update();
+        telemetry.addData("pose", r.follower.pose().toString());
+        r.shooter.telemetry(telemetry);
+        SRS.update();
+        r.lights.update();
+        r.shooter.updateLut(); //update the shooter PID controller
 
         //tele drive
 
@@ -39,13 +47,6 @@ public class Tele extends OpMode {
                     -gamepad1.left_stick_x * 0.4,
                     -gamepad1.right_stick_x * 0.3);
         }
-
-
-        r.follower.update();
-        telemetry.addData("pose", r.follower.pose().toString());
-        r.shooter.telemetry(telemetry);
-
-        r.shooter.updateLut(); //update the shooter PID controller
 
         //intake and shoot logic
         if (gamepad2.xWasPressed()) {
@@ -77,10 +78,10 @@ public class Tele extends OpMode {
             r.transfer.flowerIn();
         }
 
-        if (gamepad1.right_trigger > 0.3 && gamepad1.a) {
+        if (gamepad1.right_trigger > 0.3 && gamepad1.aWasPressed()) {
             r.follower.setPose(new Pose(70.75,70.75,0));
+            Lights.queueAlert(Colorable::yellow);
         }
-
 
     }
 

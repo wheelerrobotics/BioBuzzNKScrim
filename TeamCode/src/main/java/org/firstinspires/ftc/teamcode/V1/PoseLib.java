@@ -26,7 +26,7 @@ public class PoseLib {
     //field poses
     public static Pose startNectarSide, startEmptySide, passUnderCTRL, sideFlower, sideFlowerCTRL,
             bottomFlower, bottomFlowerCTRL, partnerPickup, partnerPickupCTRL, gardenPickup,
-            gardenPickupCTRL, park, nectarCell, emptyCell, park2;
+            gardenPickupCTRL, park, nectarCell, emptyCell, park2, tipCheck;
 
     static {initPoses();}
     private static void initPoses() {
@@ -45,6 +45,7 @@ public class PoseLib {
         park2 = field.of(9, 118, 180);
         nectarCell = field.of(58, 56, 90);
         emptyCell = field.of(nectarCell.x(), nectarCell.invert().y(), 270);
+        tipCheck = field.of(58,25,90);
     }
 
     public static Pose getLastPose() {

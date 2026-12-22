@@ -11,30 +11,32 @@ public class PoseLib {
     private static Pose lastPose = new Pose(70.75,70.75,0);
 
     //field poses
-    public static Pose startNectarSide, startEmptySide, passUnderCTRL, sideFlower, sideFlowerCTRL,
+    public static Pose startNectarSide, startEmptySide, passUnderCTRL, topFlower, topFlowerCTRL,
             bottomFlower, bottomFlowerCTRL, partnerPickup, partnerPickupCTRL, gardenPickup,
-            gardenPickupCTRL, park, nectarCell, emptyCell, park2, tipCheck, center, relocalize;
+            gardenPickupCTRL, park, nectarCell, emptyCell, tipCheck, center, relocalize, closeShoot,
+            topShoot;
 
     static {initPoses();}
     private static void initPoses() {
-        startNectarSide = field.of(58, 8, 90);
+        startNectarSide = field.of(58, 7, 180);
         startEmptySide = field.of(58, 133.5, 270);
         passUnderCTRL = field.of(71, 70.75, 0);
-        sideFlower = field.of(47.5, 133.5, 90);
-        sideFlowerCTRL = field.of(47.5, 124.5, 90);
-        bottomFlower = field.of(8, 47.5, 180);
+        topFlower = field.of(47, 130.5, 90);
+        topFlowerCTRL = field.of(47, 118.5, 67.238);
+        bottomFlower = field.of(11, 47, 180);
         bottomFlowerCTRL = field.of(17, 47.5, 180);
         partnerPickup = field.of(31, 133.5, 90);
         partnerPickupCTRL = field.of(35, 113, 90);
-        gardenPickup = field.of(9, 9, 270);
+        gardenPickup = field.of(6, 7, 200);
         gardenPickupCTRL = field.of(9, 16, 270);
-        park = field.of(10, 95, 90);
-        park2 = field.of(9, 118, 180);
+        park = field.of(9, 118, 180);
         nectarCell = field.of(58, 56, 90);
         emptyCell = field.of(nectarCell.x(), nectarCell.invert().y(), 270);
         tipCheck = field.of(58,25,90);
         center = field.of(70.75, 70.75, 0);
         relocalize = field.of(7, 134.5, 0);
+        closeShoot = field.of(47, 22, 0);
+        topShoot = field.of(closeShoot.x(), closeShoot.invert().y(), 0);
     }
 
     public static Pose getLastPose() {

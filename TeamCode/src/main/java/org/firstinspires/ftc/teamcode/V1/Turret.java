@@ -51,17 +51,23 @@ public class Turret {
         return targetAngle_rs;
     }
 
+
+
     public void update(Gamepad gamepad) {
-        double deg = Math.toDegrees(getTurretAngle_rs());
         if (gamepad.right_trigger > 0.3) {
             mPos += -gamepad.left_stick_x * sensitivity;
-            manualUpdate(mPos);
+            toPos(mPos);
             return;
         }
-        manualUpdate(deg);
+        update();
     }
 
-    public void manualUpdate(double degrees) {
+    public void update() {
+        double deg = Math.toDegrees(getTurretAngle_rs());
+        toPos(deg);
+    }
+
+    public void toPos(double degrees) {
         degrees = Range.clip(
                 degrees,
                 minAngleDegrees,

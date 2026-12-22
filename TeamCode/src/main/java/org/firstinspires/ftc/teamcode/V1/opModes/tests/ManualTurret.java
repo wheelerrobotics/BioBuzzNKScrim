@@ -20,6 +20,6 @@ public class ManualTurret extends OpMode {
 
     @Override
     public void loop() {
-        turret.manualUpdate(degrees);
+        turret.toPos(degrees);
     }
 }

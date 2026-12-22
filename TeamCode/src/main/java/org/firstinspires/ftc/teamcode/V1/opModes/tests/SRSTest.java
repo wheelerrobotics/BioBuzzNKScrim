@@ -4,6 +4,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.V1.SRS;
+import org.firstinspires.ftc.teamcode.V1.SRSimpl;
 
 @TeleOp
 public class SRSTest extends OpMode {
@@ -12,7 +13,7 @@ public class SRSTest extends OpMode {
 
     @Override
     public void init() {
-        srs = new SRS(hardwareMap);
+        srs = new SRSimpl(hardwareMap);
     }
 
     @Override

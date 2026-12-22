@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode.V1.opModes;
 
-import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import org.firstinspires.ftc.teamcode.V1.PoseLib;
@@ -21,22 +20,14 @@ public class Tele extends OpMode {
 
     @Override
     public void start() {
-        r.shooter.in();
+
     }
 
     @Override
     public void loop() {
-        PoseLib.update(r.follower);
-        r.turret.update(gamepad2); //update turret
-        r.follower.update();
-        telemetry.addData("pose", r.follower.pose().toString());
-        r.shooter.telemetry(telemetry);
-        r.srsinstance.update();
-        r.lights.update();
-        r.shooter.updateLut(); //update the shooter PID controller
+         r.tele(); // main update method, sorry for complexity
 
         //tele drive
-
         if (gamepad1.left_trigger < 0.3) {
             r.follower.manual(-gamepad1.left_stick_y,
                     -gamepad1.left_stick_x,
@@ -64,12 +55,6 @@ public class Tele extends OpMode {
             r.transfer.off();
         }
 
-//        if (gamepad2.dpadUpWasPressed()) { //set shooter and hood to close or far
-//            r.shooter.close();
-//        } else if(gamepad2.dpadDownWasPressed()) {
-//            r.shooter.far();
-//        }
-
         //flower
         if (gamepad2.right_bumper) {
             r.transfer.flowerOut();
@@ -77,9 +62,15 @@ public class Tele extends OpMode {
             r.transfer.flowerIn();
         }
 
+        //relocalize
         if (gamepad1.right_trigger > 0.3 && gamepad1.aWasPressed()) {
-            r.follower.setPose(new Pose(70.75,70.75,0));
+            r.follower.setPose(PoseLib.center);
             Lights.queueAlert(Colorable::yellow);
+        }
+        if (gamepad1.right_trigger > 0.3) {
+            if (gamepad1.dpad_down) {
+                r.follower.setPose(PoseLib.relocalize);
+            }
         }
 
     }

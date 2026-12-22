@@ -4,29 +4,16 @@ import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 
-import java.util.Objects;
-
 @SuppressWarnings("CanBeFinal")
 public class PoseLib {
     private PoseLib() {}
-    private static PoseFactory field = PoseFactory.degrees();
-    private static Alliance.Color cFactoryAlliance = Alliance.Color.RED;
+    private static final PoseFactory field = PoseFactory.degrees();
     private static Pose lastPose = new Pose(70.75,70.75,0);
-
-    public static void setField(Alliance.Color nAlliance) {
-        if (cFactoryAlliance != nAlliance) {
-            field = field.mirrorX(70.75);
-            field = field.mirrorY(70.75);
-            target = target.mirrorX(70.75);
-            cFactoryAlliance = nAlliance;
-            initPoses();
-        }
-    }
 
     //field poses
     public static Pose startNectarSide, startEmptySide, passUnderCTRL, sideFlower, sideFlowerCTRL,
             bottomFlower, bottomFlowerCTRL, partnerPickup, partnerPickupCTRL, gardenPickup,
-            gardenPickupCTRL, park, nectarCell, emptyCell, park2, tipCheck;
+            gardenPickupCTRL, park, nectarCell, emptyCell, park2, tipCheck, center, relocalize;
 
     static {initPoses();}
     private static void initPoses() {
@@ -46,6 +33,8 @@ public class PoseLib {
         nectarCell = field.of(58, 56, 90);
         emptyCell = field.of(nectarCell.x(), nectarCell.invert().y(), 270);
         tipCheck = field.of(58,25,90);
+        center = field.of(70.75, 70.75, 0);
+        relocalize = field.of(7, 134.5, 0);
     }
 
     public static Pose getLastPose() {
@@ -78,25 +67,6 @@ public class PoseLib {
         } else setActiveCell(Cell.NECTAR);
         lastPose = f.pose();
         initPoses();
-    }
-
-    public static class Alliance {
-        public enum Color {
-            BLUE,
-            RED
-        }
-
-        private static Color currentAlliance = null;
-
-        public static Color get()  {
-            return Objects.requireNonNull(currentAlliance);
-        }
-
-        public static void set(Color nAlliance) {
-            PoseLib.setField(nAlliance);
-            currentAlliance = nAlliance;
-        }
-
     }
 
 }

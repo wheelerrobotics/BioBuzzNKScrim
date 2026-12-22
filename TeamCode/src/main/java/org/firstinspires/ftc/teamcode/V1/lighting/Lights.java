@@ -12,6 +12,8 @@ import java.util.function.Consumer;
 
 @Configurable
 public class Lights {
+    private final SRS srs;
+
     public static InnerModes getInnerMode() {
         return innerMode;
     }
@@ -38,11 +40,12 @@ public class Lights {
     private static float alertTime = 0;
     public static final float alertDuration = 1;
 
-    public Lights(HardwareMap hardwareMap, Follower f) {
+    public Lights(SRS srs, HardwareMap hardwareMap, Follower f) {
+        this.srs = srs;
         this.f = f;
         l1 = new RGBIndicator(hardwareMap, "l1");
         l2 = new RGBIndicator(hardwareMap, "l2");
-        l3 = new RGBIndicator(hardwareMap, "l3");
+        l3 = new RGBIndicator(hardwareMap, "l1"); // FIXME: 12/21/26 
         alerts = new ArrayList<>();
         alertTime = 0;
     }
@@ -59,14 +62,6 @@ public class Lights {
             if (f.pose().heading() > 180) return l1;
         }
         return l3;
-    }
-
-    private void setCellLight() {
-        if (PoseLib.Alliance.get() == PoseLib.Alliance.Color.BLUE) {
-            getCellLight().blue();
-            return;
-        }
-        getCellLight().red();
     }
 
     private void updateAlertLight() {
@@ -87,7 +82,7 @@ public class Lights {
     }
 
     private void updateInnerLight() {
-        int nBalls = SRS.getNumBalls();
+        int nBalls = srs.getNumBalls();
         switch(innerMode) {
             case COUNT:
                 switch (nBalls) {

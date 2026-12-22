@@ -4,7 +4,6 @@ import com.bylazar.configurables.annotations.Configurable;
 import com.pedropathing.follower.Follower;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
-import org.firstinspires.ftc.teamcode.V1.PoseLib;
 import org.firstinspires.ftc.teamcode.V1.SRS;
 
 import java.util.ArrayList;
@@ -32,7 +31,6 @@ public class Lights {
 
     private final Colorable l1; // left of robot
     private final Colorable l2; // center
-    private final Colorable l3; // right of robot
     private final Follower f;
     private static InnerModes innerMode = InnerModes.COUNT;
     private static ArrayList<Consumer<Colorable>> alerts;
@@ -45,23 +43,12 @@ public class Lights {
         this.f = f;
         l1 = new RGBIndicator(hardwareMap, "l1");
         l2 = new RGBIndicator(hardwareMap, "l2");
-        l3 = new RGBIndicator(hardwareMap, "l1"); // FIXME: 12/21/26 
         alerts = new ArrayList<>();
         alertTime = 0;
     }
 
-    private Colorable getCellLight() {
-        if (PoseLib.getActiveCell() == PoseLib.Cell.NECTAR) {
-            if (f.pose().heading() < 180) return l1;
-        }
-        return l3;
-    }
-
     private Colorable getAlertLight() {
-        if (PoseLib.getActiveCell() == PoseLib.Cell.NECTAR) {
-            if (f.pose().heading() > 180) return l1;
-        }
-        return l3;
+        return l1;
     }
 
     private void updateAlertLight() {
@@ -149,7 +136,6 @@ public class Lights {
     }
 
     public void update() {
-//        setCellLight();
         updateAlertLight();
         updateInnerLight();
     }

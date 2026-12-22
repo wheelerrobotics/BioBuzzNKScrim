@@ -25,6 +25,7 @@ public class SRSimpl implements SRS {
 
     @Override
     public void update() {
+        srs.update();
         int counter = 0;
         for (int i = 0; i < ports.length; i++) {
             if (srs.readAnalogDigitalDevice(i) > 0.9) counter++;

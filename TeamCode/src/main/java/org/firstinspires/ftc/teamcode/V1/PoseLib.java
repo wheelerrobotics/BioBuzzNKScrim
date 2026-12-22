@@ -36,7 +36,7 @@ public class PoseLib {
         center = field.of(70.75, 70.75, 0);
         relocalize = field.of(7, 134.5, 0);
         closeShoot = field.of(47, 22, 0);
-        topShoot = field.of(closeShoot.x(), closeShoot.invert().y(), 0);
+        topShoot = field.of(closeShoot.x(), 118.5, 0);
     }
 
     public static Pose getLastPose() {

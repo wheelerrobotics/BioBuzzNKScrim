@@ -11,6 +11,7 @@ import static org.firstinspires.ftc.teamcode.V1.V1Commands.shoot;
 import com.bylazar.configurables.annotations.Configurable;
 import com.pedropathing.api.Paths;
 import com.pedropathing.ivy.Command;
+import com.pedropathing.ivy.Scheduler;
 import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
@@ -115,7 +116,7 @@ public class Autonomous extends OpMode {
 
     @Override
     public void loop() {
-
+        Scheduler.execute();
     }
 
 }

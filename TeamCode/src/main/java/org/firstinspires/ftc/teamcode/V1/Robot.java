@@ -1,7 +1,5 @@
 package org.firstinspires.ftc.teamcode.V1;
 
-import static com.pedropathing.ivy.Scheduler.execute;
-
 import com.pedropathing.follower.Follower;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
@@ -31,7 +29,6 @@ public class Robot {
     
     private void update() { // shared upate method
         PoseLib.update(follower);
-        execute(); //ivy
         follower.update();
         opMode.telemetry.addData("pose", follower.pose().toString());
         shooter.telemetry(opMode.telemetry);

@@ -1,12 +1,14 @@
 package org.firstinspires.ftc.teamcode.V1.opModes;
 
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.V1.PoseLib;
 import org.firstinspires.ftc.teamcode.V1.Robot;
 import org.firstinspires.ftc.teamcode.V1.lighting.Colorable;
 import org.firstinspires.ftc.teamcode.V1.lighting.Lights;
 
+@TeleOp
 public class Tele extends OpMode {
     public Robot r;
 
@@ -41,7 +43,7 @@ public class Tele extends OpMode {
         //intake and shoot logic
         if (gamepad2.xWasPressed()) {
             r.shooter.out();//shoot
-            r.transfer.run();
+            r.shooter.shoot(r.transfer::run, r.transfer::off);
         } else if (gamepad2.aWasPressed()) { //else if creates priority stack
             r.shooter.in(); //intake
             r.transfer.run();

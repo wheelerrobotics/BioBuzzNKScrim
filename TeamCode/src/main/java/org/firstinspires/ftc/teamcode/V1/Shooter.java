@@ -42,6 +42,7 @@ public class Shooter {
 
     //Variables
     public static double shooterTargetTPS; // current speed for P controller
+    public static double maxError = 100;
 
     public Shooter(HardwareMap hardwareMap, Follower f) {
         shooter = hardwareMap.get(DcMotorEx.class, "shooter");
@@ -104,5 +105,13 @@ public class Shooter {
         shooterTargetTPS = shooterLut.get(distance);
         hood.setPosition(hoodLut.get(distance));
         pid.update(shooterTargetTPS, DcMotorEx::getVelocity);
+    }
+
+    public void shoot(Runnable transferOn, Runnable transferOff) {
+        if (pid.getLastError() < maxError) {
+            transferOn.run();
+        } else {
+            transferOff.run();
+        }
     }
 }

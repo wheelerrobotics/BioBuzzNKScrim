@@ -6,7 +6,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.V1.srs.Hub;
 import org.firstinspires.ftc.teamcode.V1.srs.SRS;
 
-@TeleOp
+@TeleOp(group = "tests")
 public class SRSTest extends OpMode {
 
     private SRS srs;

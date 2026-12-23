@@ -8,7 +8,7 @@ import org.firstinspires.ftc.teamcode.V1.Robot;
 import org.firstinspires.ftc.teamcode.V1.lighting.Colorable;
 import org.firstinspires.ftc.teamcode.V1.lighting.Lights;
 
-@TeleOp
+@TeleOp()
 public class Tele extends OpMode {
     public Robot r;
 

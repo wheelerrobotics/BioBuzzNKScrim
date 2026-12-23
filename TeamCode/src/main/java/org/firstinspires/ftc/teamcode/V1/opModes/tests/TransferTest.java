@@ -5,7 +5,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.V1.Robot;
 
-@TeleOp
+@TeleOp(group = "tests")
 public class TransferTest extends OpMode {
     private Robot r;
 

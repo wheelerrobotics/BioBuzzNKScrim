@@ -17,7 +17,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@Autonomous(name = "SquareAuto")
+@Autonomous(group = "tests")
 public class SquareAuto extends OpMode {
 
     private Follower follower;

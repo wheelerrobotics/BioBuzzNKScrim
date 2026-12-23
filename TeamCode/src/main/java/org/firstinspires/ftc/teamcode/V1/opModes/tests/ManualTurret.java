@@ -8,7 +8,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.V1.Turret;
 
 @Configurable
-@TeleOp
+@TeleOp(group = "tests")
 public class ManualTurret extends OpMode {
     public static double degrees;
     Follower follower;

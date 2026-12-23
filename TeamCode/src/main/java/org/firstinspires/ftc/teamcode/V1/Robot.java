@@ -22,7 +22,7 @@ public class Robot {
         transfer = new Transfer(opMode.hardwareMap);
         shooter = new Shooter(opMode.hardwareMap, follower);
         turret = new Turret(opMode.hardwareMap, follower, opMode.telemetry);
-        srsInstance = new SRSimpl(opMode.hardwareMap);
+        srsInstance = new SRSImpl();
         lights = new Lights(srsInstance, opMode.hardwareMap, follower);
         this.opMode = opMode;
     }

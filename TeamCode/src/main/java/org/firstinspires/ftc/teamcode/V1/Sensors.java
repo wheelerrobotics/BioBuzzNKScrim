@@ -3,7 +3,7 @@ package org.firstinspires.ftc.teamcode.V1;
 import com.qualcomm.robotcore.hardware.DigitalChannel;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
-public class Sensors implements SRS {  //use instead of SRSimpl.java in case of no srs hub
+public class Sensors implements SRS {  //use instead of Hub.java in case of no srs hub
     private final DigitalChannel s1;
     private final DigitalChannel s2;
     private final DigitalChannel s3;

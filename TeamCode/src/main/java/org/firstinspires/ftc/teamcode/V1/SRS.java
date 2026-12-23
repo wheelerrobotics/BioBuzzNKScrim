@@ -8,4 +8,5 @@ public interface SRS {
     boolean empty();
 
     void update();
+
 }

@@ -29,7 +29,7 @@ public class PoseLib {
         partnerPickupCTRL = field.of(35, 113, 90);
         gardenPickup = field.of(6, 7, 200);
         gardenPickupCTRL = field.of(9, 16, 270);
-        park = field.of(9, 118, 180);
+        park = field.of(9, 118, 0);
         nectarCell = field.of(58, 56, 90);
         emptyCell = field.of(nectarCell.x(), nectarCell.invert().y(), 270);
         tipCheck = field.of(58,25,90);

@@ -43,7 +43,6 @@ public class Tele extends OpMode {
         //intake and shoot logic
         if (gamepad2.xWasPressed()) {
             r.shooter.out();//shoot
-            r.shooter.shoot(r.transfer::run, r.transfer::off);
         } else if (gamepad2.aWasPressed()) { //else if creates priority stack
             r.shooter.in(); //intake
             r.transfer.run();
@@ -56,6 +55,8 @@ public class Tele extends OpMode {
             r.shooter.in(); //default; I don't care about loop times
             r.transfer.off();
         }
+
+        if (gamepad2.x) r.shooter.shoot(r.transfer::run, r.transfer::off);
 
         //flower
         if (gamepad2.right_bumper) {

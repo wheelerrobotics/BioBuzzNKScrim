@@ -63,7 +63,10 @@ public class Autonomous extends OpMode {
     public Command routine() {
         return sequential(
                 instant(update::schedule),
-                instant(() -> r.transfer.run()),
+                instant(() -> {
+                    r.transfer.flowerIn();
+                    r.transfer.run();
+                }),
                 follow(r.follower, path1()),
                 follow(r.follower, path2()),
                 shoot(r),
@@ -128,6 +131,7 @@ public class Autonomous extends OpMode {
     @Override
     public void stop() {
         r.follower.stop();
+        reset();
     }
 
 }

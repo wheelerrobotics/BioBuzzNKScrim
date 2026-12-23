@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.V1;
+package org.firstinspires.ftc.teamcode.V1.srs;
 
 public interface SRS {
     int getNumBalls();

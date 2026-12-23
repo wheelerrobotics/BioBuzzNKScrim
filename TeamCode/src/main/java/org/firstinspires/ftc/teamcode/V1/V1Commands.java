@@ -1,12 +1,20 @@
 package org.firstinspires.ftc.teamcode.V1;
 
+import static com.pedropathing.ivy.Command.build;
+import static com.pedropathing.ivy.commands.Commands.infinite;
+import static com.pedropathing.ivy.commands.Commands.instant;
+
+import com.bylazar.configurables.annotations.Configurable;
 import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+@Configurable
 public class V1Commands {
+
+    public static double shootMaxTime = 3500;
     public static Command shoot(Robot r) {
         ElapsedTime timer = new ElapsedTime();
-        return Command.build()
+        return build()
                 .setStart(() -> {
                     timer.reset();
                     r.shooter.out();
@@ -17,10 +25,28 @@ public class V1Commands {
                     r.shooter.in();
                     r.transfer.off();
                 }).setDone(
-                        () -> r.srsInstance.empty() || timer.milliseconds() >= 3500
+                        () -> r.srsInstance.empty() || timer.milliseconds() >= shootMaxTime
                 ).requiring(
                         r.shooter, r.transfer
                 );
+    }
+
+    public static Command update(Robot r) {
+        return infinite(r::auto);
+    }
+
+    public static Command stop(Robot r) {
+        return instant(() -> {
+            r.follower.hold(PoseLib.park);
+            r.shooter.off();
+            r.transfer.off();
+            r.shooter.in();
+            r.transfer.flowerIn();
+            infinite(() -> {
+                r.follower.update();
+                PoseLib.update(r.follower);
+            }).schedule();
+        });
     }
 
 

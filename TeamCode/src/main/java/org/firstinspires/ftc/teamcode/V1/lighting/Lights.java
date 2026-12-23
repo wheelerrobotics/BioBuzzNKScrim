@@ -3,7 +3,7 @@ package org.firstinspires.ftc.teamcode.V1.lighting;
 import com.bylazar.configurables.annotations.Configurable;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
-import org.firstinspires.ftc.teamcode.V1.SRS;
+import org.firstinspires.ftc.teamcode.V1.srs.SRS;
 
 import java.util.ArrayList;
 import java.util.function.Consumer;

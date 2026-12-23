@@ -3,8 +3,8 @@ package org.firstinspires.ftc.teamcode.V1.opModes.tests;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import org.firstinspires.ftc.teamcode.V1.Hub;
-import org.firstinspires.ftc.teamcode.V1.SRS;
+import org.firstinspires.ftc.teamcode.V1.srs.Hub;
+import org.firstinspires.ftc.teamcode.V1.srs.SRS;
 
 @TeleOp
 public class SRSTest extends OpMode {

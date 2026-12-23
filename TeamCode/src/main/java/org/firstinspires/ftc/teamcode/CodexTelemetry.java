@@ -8,6 +8,8 @@ import com.pedropathing.paths.Path;
 import org.firstinspires.ftc.teamcode.V1.PoseLib;
 import org.firstinspires.ftc.teamcode.V1.Robot;
 import org.firstinspires.ftc.teamcode.V1.opModes.TwoTip;
+import org.firstinspires.ftc.teamcode.V1.srs.Hub;
+import org.firstinspires.ftc.teamcode.V1.srs.SRSImpl;
 
 public class CodexTelemetry {
     /**
@@ -170,12 +172,12 @@ public class CodexTelemetry {
                 .append(" transfer_right_power_norm=").append(hardware.dcMotor.get("transferr").getPower());
 
         // SRSImpl is a placeholder. Only inspect cached pins when Hub owns an initialized SRS.
-        boolean hasSrs = !(robot.srsInstance instanceof org.firstinspires.ftc.teamcode.V1.SRSImpl);
-        if (robot.srsInstance instanceof org.firstinspires.ftc.teamcode.V1.Hub) {
+        boolean hasSrs = !(robot.srsInstance instanceof SRSImpl);
+        if (robot.srsInstance instanceof Hub) {
             org.firstinspires.ftc.teamcode.SRSHub hub = hardware.tryGet(org.firstinspires.ftc.teamcode.SRSHub.class, "srs");
             hasSrs = hub != null && hub.ready() && !hub.disconnected();
             if (hasSrs) {
-                for (int pin : org.firstinspires.ftc.teamcode.V1.Hub.ports) {
+                for (int pin : Hub.ports) {
                     line.append(" srs_pin_").append(pin).append("_digital=").append(hub.readAnalogDigitalDevice(pin));
                 }
             }

@@ -27,7 +27,7 @@ public class PoseLib {
         bottomFlowerCTRL = field.of(17, 47.5, 180);
         partnerPickup = field.of(31, 133.5, 90);
         partnerPickupCTRL = field.of(35, 113, 90);
-        gardenPickup = field.of(6, 7, 200);
+        gardenPickup = field.of(9, 9, 200);
         gardenPickupCTRL = field.of(9, 16, 270);
         park = field.of(9, 118, 0);
         nectarCell = field.of(58, 56, 90);

@@ -1,20 +1,20 @@
 package org.firstinspires.ftc.teamcode;
 
-import static org.firstinspires.ftc.teamcode.V1.opModes.Autonomous.flowerTime;
+import static org.firstinspires.ftc.teamcode.V1.opModes.TwoTip.flowerTime;
 
 import com.pedropathing.ivy.Command;
 import com.pedropathing.paths.Path;
 
 import org.firstinspires.ftc.teamcode.V1.PoseLib;
 import org.firstinspires.ftc.teamcode.V1.Robot;
-import org.firstinspires.ftc.teamcode.V1.opModes.Autonomous;
+import org.firstinspires.ftc.teamcode.V1.opModes.TwoTip;
 
 public class CodexTelemetry {
     /**
      * Sample after execute(). Pass getRuntime() captured at START and the scheduled routine
      * instance (or null). Each Panels line is one space-delimited key=value record.
      */
-    public static void logTelemetry(Autonomous auto, double startRuntimeS, Command scheduledRoutine) {
+    public static void logTelemetry(TwoTip auto, double startRuntimeS, Command scheduledRoutine) {
         Robot robot = auto.r;
         com.bylazar.telemetry.TelemetryManager panels = com.bylazar.telemetry.PanelsTelemetry.INSTANCE.getTelemetry();
         if (robot == null || !panels.getShouldUpdateLines()) return;

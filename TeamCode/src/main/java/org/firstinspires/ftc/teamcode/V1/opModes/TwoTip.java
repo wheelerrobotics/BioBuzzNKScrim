@@ -21,7 +21,7 @@ import org.firstinspires.ftc.teamcode.V1.Robot;
 
 @Configurable
 @com.qualcomm.robotcore.eventloop.opmode.Autonomous
-public class Autonomous extends OpMode {
+public class TwoTip extends OpMode {
 
     public Robot r;
     public static double flowerTime = 500;

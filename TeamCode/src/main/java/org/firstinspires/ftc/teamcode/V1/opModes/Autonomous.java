@@ -15,6 +15,7 @@ import com.pedropathing.ivy.Command;
 import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
+import org.firstinspires.ftc.teamcode.CodexTelemetry;
 import org.firstinspires.ftc.teamcode.V1.PoseLib;
 import org.firstinspires.ftc.teamcode.V1.Robot;
 
@@ -22,8 +23,10 @@ import org.firstinspires.ftc.teamcode.V1.Robot;
 @com.qualcomm.robotcore.eventloop.opmode.Autonomous
 public class Autonomous extends OpMode {
 
-    private Robot r;
-    private static double flowerTime = 500;
+    public Robot r;
+    public static double flowerTime = 500;
+    private Command routine;
+    private double runtime;
 
     public Path path1() {
         return Paths.line(PoseLib.startNectarSide, PoseLib.gardenPickup).linear(PoseLib.startNectarSide, PoseLib.gardenPickup);
@@ -123,12 +126,15 @@ public class Autonomous extends OpMode {
 
     @Override
     public void start() {
-        routine().schedule();
+        routine = routine();
+        routine.schedule();
+        runtime = getRuntime();
     }
 
     @Override
     public void loop() {
         execute();
+        CodexTelemetry.logTelemetry(this, runtime, routine);
     }
 
     @Override

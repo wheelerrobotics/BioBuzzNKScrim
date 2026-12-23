@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.V1;
 
+import static com.pedropathing.ivy.Scheduler.execute;
 import static com.pedropathing.ivy.Scheduler.reset;
 import static com.pedropathing.ivy.commands.Commands.infinite;
 import static com.pedropathing.ivy.commands.Commands.instant;
@@ -11,7 +12,6 @@ import static org.firstinspires.ftc.teamcode.V1.V1Commands.shoot;
 import com.bylazar.configurables.annotations.Configurable;
 import com.pedropathing.api.Paths;
 import com.pedropathing.ivy.Command;
-import com.pedropathing.ivy.Scheduler;
 import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
@@ -95,10 +95,16 @@ public class Autonomous extends OpMode {
                 follow(r.follower, path8()),
                 instant(update::cancel),
                 instant(() -> {
+                    r.follower.hold(PoseLib.park);
                     r.shooter.off();
                     r.transfer.off();
+                    r.shooter.in();
+                    r.transfer.flowerIn();
                 }),
-                instant(() -> infinite(() -> PoseLib.update(r.follower)).schedule())
+                instant(() -> infinite(() -> {
+                    r.follower.update();
+                    PoseLib.update(r.follower);
+                }).schedule())
         );
     }
 
@@ -116,7 +122,12 @@ public class Autonomous extends OpMode {
 
     @Override
     public void loop() {
-        Scheduler.execute();
+        execute();
+    }
+
+    @Override
+    public void stop() {
+        r.follower.stop();
     }
 
 }

@@ -11,6 +11,7 @@ public class Sensors implements SRS {  //use instead of Hub.java in case of no s
     private final DigitalChannel[] sensors;
     private static int numBalls = 0;
     private static int loops = 0;
+    private long time;
 
     public Sensors(HardwareMap hardwareMap) {
         s1 = hardwareMap.get(DigitalChannel.class, "dis1");
@@ -18,6 +19,7 @@ public class Sensors implements SRS {  //use instead of Hub.java in case of no s
         s3 = hardwareMap.get(DigitalChannel.class, "dis1");
         s4 = hardwareMap.get(DigitalChannel.class, "dis1");
         sensors = new DigitalChannel[]{s1, s2, s3, s4};
+        time = System.currentTimeMillis();
     }
 
     @Override
@@ -32,7 +34,7 @@ public class Sensors implements SRS {  //use instead of Hub.java in case of no s
 
     @Override
     public boolean empty() {
-        return numBalls == 0;
+        return numBalls == 0 && System.currentTimeMillis() - time > 250;
     }
 
     @Override
@@ -45,6 +47,7 @@ public class Sensors implements SRS {  //use instead of Hub.java in case of no s
         for (DigitalChannel digitalChannel : sensors) {
             if (digitalChannel.getState()) counter++;
         }
+        if (counter > 0) time = System.currentTimeMillis();
         numBalls = counter;
         loops = 0;
     }

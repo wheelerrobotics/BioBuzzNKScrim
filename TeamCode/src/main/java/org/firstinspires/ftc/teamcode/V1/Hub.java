@@ -10,6 +10,7 @@ public class Hub implements SRS {
     private final SRSHub srs;
     private static int numBalls = 0;
     public static int[] ports = {1,3,4,7};
+    private long time;
     public Hub(HardwareMap hardwareMap) {
         this.srs = hardwareMap.get(SRSHub.class, "srs");
         SRSHub.Config config = new SRSHub.Config();
@@ -21,15 +22,17 @@ public class Hub implements SRS {
         while (!srs.ready()) { // FIXME: 12/21/26 check ts
             break;
         }; //ignore warning
+        time = System.currentTimeMillis();
     }
 
     @Override
     public void update() {
         srs.update();
         int counter = 0;
-        for (int i = 0; i < ports.length; i++) {
-            if (srs.readAnalogDigitalDevice(i) > 0.9) counter++;
+        for (int port : ports) {
+            if (srs.readAnalogDigitalDevice(port) > 0.9) counter++;
         }
+        if (counter > 0) time = System.currentTimeMillis();
         numBalls = counter;
     }
 
@@ -45,7 +48,7 @@ public class Hub implements SRS {
 
     @Override
     public boolean empty() {
-        return numBalls == 0;
+        return numBalls == 0 && System.currentTimeMillis() - time > 250;
     }
 
 }

@@ -23,7 +23,7 @@ public class Robot {
         shooter = new Shooter(opMode.hardwareMap, follower);
         turret = new Turret(opMode.hardwareMap, follower, opMode.telemetry);
         srsInstance = new SRSImpl();
-        lights = new Lights(srsInstance, opMode.hardwareMap, follower);
+        lights = new Lights(srsInstance, opMode.hardwareMap);
         this.opMode = opMode;
     }
     

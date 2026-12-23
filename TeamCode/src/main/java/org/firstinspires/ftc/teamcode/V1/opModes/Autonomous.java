@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.V1;
+package org.firstinspires.ftc.teamcode.V1.opModes;
 
 import static com.pedropathing.ivy.Scheduler.execute;
 import static com.pedropathing.ivy.Scheduler.reset;
@@ -14,6 +14,9 @@ import com.pedropathing.api.Paths;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+
+import org.firstinspires.ftc.teamcode.V1.PoseLib;
+import org.firstinspires.ftc.teamcode.V1.Robot;
 
 @Configurable
 @com.qualcomm.robotcore.eventloop.opmode.Autonomous

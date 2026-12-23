@@ -114,4 +114,8 @@ public class Shooter {
             transferOff.run();
         }
     }
+
+    public Servo getHood() {
+        return hood;
+    }
 }

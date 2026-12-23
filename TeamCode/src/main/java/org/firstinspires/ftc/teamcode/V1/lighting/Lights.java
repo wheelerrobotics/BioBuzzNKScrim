@@ -1,7 +1,6 @@
 package org.firstinspires.ftc.teamcode.V1.lighting;
 
 import com.bylazar.configurables.annotations.Configurable;
-import com.pedropathing.follower.Follower;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.teamcode.V1.SRS;
@@ -31,16 +30,14 @@ public class Lights {
 
     private final Colorable l1; // left of robot
     private final Colorable l2; // center
-    private final Follower f;
     private static InnerModes innerMode = InnerModes.COUNT;
     private static ArrayList<Consumer<Colorable>> alerts;
     private static Consumer<Colorable> currentAlert;
     private static float alertTime = 0;
     public static final float alertDuration = 1;
 
-    public Lights(SRS srs, HardwareMap hardwareMap, Follower f) {
+    public Lights(SRS srs, HardwareMap hardwareMap) {
         this.srs = srs;
-        this.f = f;
         l1 = new RGBIndicator(hardwareMap, "l1");
         l2 = new RGBIndicator(hardwareMap, "l2");
         alerts = new ArrayList<>();
@@ -73,9 +70,6 @@ public class Lights {
         switch(innerMode) {
             case COUNT:
                 switch (nBalls) {
-                    case 0:
-                        l2.off();
-                        break;
                     case 1:
                         l2.white();
                         break;
@@ -94,9 +88,6 @@ public class Lights {
                 break;
             case COUNT_UNTIL_FULL: //this seems useless in retrospect
                 switch (nBalls) {
-                    case 0:
-                        l2.red();
-                        break;
                     case 1:
                         l2.white();
                         break;

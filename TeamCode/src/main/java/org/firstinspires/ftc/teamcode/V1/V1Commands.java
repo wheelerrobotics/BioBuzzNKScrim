@@ -10,7 +10,6 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 @Configurable
 public class V1Commands {
-
     public static double shootMaxTime = 3500;
     public static Command shoot(Robot r) {
         ElapsedTime timer = new ElapsedTime();
@@ -31,12 +30,16 @@ public class V1Commands {
                 );
     }
 
-    public static Command update(Robot r) {
-        return infinite(r::auto);
+    private static Command update;
+
+    public static Command start(Robot r) {
+        update = infinite(r::auto);
+        return instant(() -> update.schedule());
     }
 
     public static Command stop(Robot r) {
         return instant(() -> {
+            update.cancel();
             r.follower.hold(PoseLib.park);
             r.shooter.off();
             r.transfer.off();

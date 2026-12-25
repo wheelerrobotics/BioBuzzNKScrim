@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.V1.opModes;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
+import org.firstinspires.ftc.teamcode.CodexTelemetry;
 import org.firstinspires.ftc.teamcode.V1.PoseLib;
 import org.firstinspires.ftc.teamcode.V1.Robot;
 import org.firstinspires.ftc.teamcode.V1.lighting.Colorable;
@@ -11,6 +12,7 @@ import org.firstinspires.ftc.teamcode.V1.lighting.Lights;
 @TeleOp()
 public class Tele extends OpMode {
     public Robot r;
+    private double runtime;
 
     @Override
     public void init() {
@@ -22,7 +24,7 @@ public class Tele extends OpMode {
 
     @Override
     public void start() {
-
+        runtime = getRuntime();
     }
 
     @Override
@@ -76,6 +78,7 @@ public class Tele extends OpMode {
             }
         }
 
+        CodexTelemetry.logTeleOpTelemetry(this, runtime);
     }
 
     @Override

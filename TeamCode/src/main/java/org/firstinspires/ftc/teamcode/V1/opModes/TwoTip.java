@@ -27,7 +27,6 @@ public class TwoTip extends OpMode {
     public static double flowerTime = 500;
     private Command routine;
     private double runtime;
-    public Command update;
     public static double settleTime = 200;
 
     public Path path1() {
@@ -70,7 +69,7 @@ public class TwoTip extends OpMode {
 
     public Command routine() {
         return sequential(
-                instant(update::schedule),
+                V1Commands.start(r),
                 instant(() -> {
                     r.transfer.flowerIn();
                     r.transfer.run();
@@ -107,7 +106,6 @@ public class TwoTip extends OpMode {
                 waitMs(settleTime),
                 shoot(r),
                 follow(r.follower, path8()),
-                instant(update::cancel),
                 V1Commands.stop(r)
         );
     }
@@ -117,7 +115,6 @@ public class TwoTip extends OpMode {
         reset();
         r = new Robot(this);
         r.follower.setPose(PoseLib.startNectarSide);
-        update = V1Commands.update(r);
     }
 
     @Override
